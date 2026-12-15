@@ -1,3 +1,8 @@
+# Local AI Agent, IDE & Workflow folders (kept local only)
+.agents/
+.github/
+.vscode/
+
 # OS & Editor temporary files
 .DS_Store
 Thumbs.db

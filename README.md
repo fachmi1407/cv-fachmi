@@ -22,13 +22,8 @@ Live URL: [https://fachmi1407.github.io/cv-fachmi/](https://fachmi1407.github.io
 
 ```text
 cv-fachmi/
-├── .agents/skills/antislop-audit/
-│   ├── SKILL.md                # Reusable Antigravity Agent Skill untuk audit anti-slop
-│   └── references/rubric.md    # Rubrik detail Web UI, Copywriting & Code
-├── .github/workflows/
-│   └── validate.yml            # Static CI validation (manifest, DOCTYPE, asset links)
 ├── .gitattributes              # Normalisasi line-ending LF
-├── .gitignore                  # Abaikan file sementara OS/editor
+├── .gitignore                  # Abaikan folder lokal (.agents, .github, .vscode) & temp OS
 ├── index.html                  # Semantic HTML5 + SEO + JSON-LD + verified SRI
 ├── offline.html                # Halaman fallback PWA saat offline
 ├── manifest.json               # Web App Manifest (ikon any & maskable terpisah)
