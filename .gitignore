@@ -1,0 +1,13 @@
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.log
+
+# Local test artifacts
+node_modules/
+playwright-report/
+test-results/

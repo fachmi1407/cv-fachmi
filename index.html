@@ -1,1324 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+  <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-    <title>CV Muhammad Fadillah Fachmi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Fadillah Fachmi — System &amp; Infrastructure Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio profesional Muhammad Fadillah Fachmi — System &amp; Infrastructure Engineer dengan pengalaman 5+ tahun pada Linux, Windows Server, Kubernetes, Red Hat OpenShift, Docker, CI/CD, dan enterprise production support."
+    />
+    <meta name="author" content="Muhammad Fadillah Fachmi" />
+    <link rel="canonical" href="https://fachmi1407.github.io/cv-fachmi/" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://fachmi1407.github.io/cv-fachmi/" />
+    <meta
+      property="og:title"
+      content="Muhammad Fadillah Fachmi — System &amp; Infrastructure Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio &amp; CV interaktif Muhammad Fadillah Fachmi: 5+ tahun pengalaman IT Infrastructure, DevOps, Containerization (Docker, Kubernetes, OpenShift), QA, dan Enterprise Production Support."
+    />
+    <meta property="og:image" content="https://fachmi1407.github.io/cv-fachmi/assets/profile.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Muhammad Fadillah Fachmi — System &amp; Infrastructure Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfolio &amp; CV interaktif System &amp; Infrastructure Engineer, DevOps, dan Enterprise Support."
+    />
+    <meta
+      name="twitter:image"
+      content="https://fachmi1407.github.io/cv-fachmi/assets/profile.png"
+    />
+
+    <!-- PWA & Icons -->
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#071226" />
+    <meta name="theme-color" content="#060e1f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="CV Fachmi" />
-    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png" />
 
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-      /* CSS Clean-up & Optimasi */
-      body {
-        font-family:
-          'Inter',
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          Roboto,
-          'Helvetica Neue',
-          Arial,
-          sans-serif;
-        background: #071226;
-        color: #e6eef8;
-        margin: 24px;
-        line-height: 1.6;
-      }
-      .card {
-        background: linear-gradient(135deg, #071a3a, #0a2a66);
-        padding: 18px;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
-      }
-      .container {
-        display: grid;
-        grid-template-columns: 36% 64%;
-        gap: 22px;
-        margin-top: 18px;
-      }
-      h1 {
-        margin: 0 0 6px 0;
-        font-size: 24px;
-      }
-      h2 {
-        margin: 0 0 8px 0;
-        font-weight: 500;
-        color: #bde0ff;
-      }
-      h3 {
-        font-size: 16px;
-        font-weight: 700;
-        color: #dff6ff;
-        margin: 10px 0 5px 0;
-      }
-      .muted {
-        color: #9fb7d9;
-        font-size: 14px;
-      }
-      .section-title {
-        font-size: 18px;
-        font-weight: 700;
-        margin-top: 20px;
-        padding-bottom: 8px;
-        border-bottom: 3px solid rgba(0, 170, 255, 0.12);
-        color: #cfeefd;
-      }
-      .logo-row img {
-        height: 36px;
-        margin-right: 8px;
-        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
-        vertical-align: middle;
-      }
-      .list,
-      .soft-list {
-        margin: 8px 0 0 0;
-        padding-left: 16px;
-        color: #d9eefc;
-      }
-      .list-columns {
-        column-count: 2;
-        column-gap: 20px;
-        column-rule: 1px solid rgba(0, 170, 255, 0.1);
-      }
-      .list-columns li {
-        break-inside: avoid;
-        margin-bottom: 6px;
-      }
-      .project {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-        padding: 12px;
-        border-radius: 10px;
-        margin-bottom: 15px;
-        border-left: 4px solid #0072ff;
-      }
-      .qr img {
-        height: 170px;
-        width: 170px;
-        border-radius: 8px;
-        background: white;
-        padding: 6px;
-        object-fit: contain;
-      }
-      .header-flex {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .header-left {
-        max-width: 60%;
-      }
-      .contact {
-        margin-top: 8px;
-        color: #b9d9f7;
-      }
-      footer {
-        margin-top: 30px;
-        color: #8aaed6;
-        font-size: 13px;
-        text-align: center;
-      }
-
-      /* Gaya untuk Tombol Download PDF */
-      .download-btn {
-        background: #0072ff;
-        color: white;
-        padding: 12px 20px;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 16px;
-        font-weight: 700;
-        margin-top: 15px;
-        margin-bottom: 5px;
-        display: inline-block;
-        transition: background 0.3s;
-        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
-      }
-      .download-btn:hover {
-        background: #005bb5;
-        box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
-      }
-
-      @media (max-width: 900px) {
-        .container {
-          grid-template-columns: 1fr;
-        }
-        .qr img {
-          height: 100px;
-          width: 100px;
-        }
-        .header-left {
-          max-width: 100%;
-        }
-        .header-flex {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .contact {
-          margin-bottom: 12px;
-        }
-        .section-title {
-          margin-top: 15px;
-        }
-        .list-columns {
-          column-count: 1;
-        }
-      }
-
-      @media (max-width: 768px) {
-        body {
-          margin: 16px;
-        }
-        h1 {
-          font-size: 20px;
-        }
-        .section-title {
-          font-size: 16px;
-        }
-        .download-btn {
-          padding: 10px 16px;
-          font-size: 14px;
-          margin-right: 8px;
-        }
-      }
-
-      @media (max-width: 600px) {
-        body {
-          margin: 12px;
-          font-size: 14px;
-        }
-        .profile-photo {
-          width: 84px;
-          height: 84px;
-        }
-        h1 {
-          font-size: 18px;
-        }
-        h2 {
-          font-size: 14px;
-        }
-        h3 {
-          font-size: 14px;
-        }
-        .section-title {
-          font-size: 15px;
-          margin-top: 12px;
-        }
-        .muted {
-          font-size: 12px;
-        }
-        .contact {
-          font-size: 12px;
-        }
-        .download-btn {
-          padding: 8px 12px;
-          font-size: 13px;
-          margin-bottom: 8px;
-          display: block;
-          width: 100%;
-          box-sizing: border-box;
-          margin-right: 0;
-          margin-bottom: 8px;
-        }
-        .logo-row img {
-          height: 28px;
-          margin-right: 6px;
-        }
-        .list {
-          padding-left: 12px;
-          font-size: 13px;
-        }
-        .list li {
-          margin-bottom: 4px;
-        }
-        .project {
-          padding: 10px;
-          margin-bottom: 12px;
-        }
-        .project h3 {
-          font-size: 13px;
-          margin: 8px 0 4px 0;
-        }
-        .list-columns {
-          column-count: 1;
-          column-gap: 0;
-          column-rule: none;
-        }
-      }
-
-      /* ==================================== */
-      /* PERBAIKAN KHUSUS UNTUK CETAK (PDF) */
-      /* ==================================== */
-      @media print {
-        /* Hapus semua margin/padding dari body untuk memaksimalkan area cetak */
-        body {
-          background: white !important;
-          color: black !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          font-size: 10pt; /* Ukuran font lebih kecil agar muat */
-        }
-
-        /* Tombol Download wajib disembunyikan */
-        .download-btn,
-        footer {
-          display: none !important;
-        }
-
-        /* Atur Ulang Tata Letak Container ke Blok Standar */
-        .container {
-          display: block !important;
-          width: 100% !important;
-          margin: 0 !important;
-          padding: 10px;
-        }
-        .left-col,
-        .right-col {
-          width: 100% !important;
-          padding: 0 !important;
-          margin: 0 !important;
-        }
-
-        /* Sederhanakan Tampilan Card/Header */
-        .card,
-        .project {
-          background: none !important;
-          box-shadow: none !important;
-          border: none !important;
-          padding: 0 !important;
-        }
-
-        /* Sembunyikan QR Code */
-        .qr {
-          display: none !important;
-        }
-
-        /* Gaya Teks Cetak */
-        h1,
-        h2,
-        h3,
-        .section-title {
-          color: black !important;
-          margin-top: 10px;
-          padding-bottom: 4px;
-        }
-        .muted,
-        .contact {
-          color: #555 !important;
-        }
-
-        /* Pastikan elemen List tidak merusak layout */
-        .list {
-          padding-left: 5px !important;
-        }
-        .list li {
-          margin-bottom: 2px;
-        }
-
-        /* Expand semua dropdown saat print */
-        .dropdown-content {
-          max-height: none !important;
-          display: block !important;
-        }
-        .dropdown-icon {
-          display: none !important;
-        }
-        .dropdown-header {
-          background: none !important;
-          border: none !important;
-          padding: 5px 0 !important;
-        }
-        .dropdown-header strong {
-          color: black !important;
-        }
-
-        /* Tampilkan chart dengan ukuran yang sesuai */
-        canvas {
-          max-height: 250px !important;
-          max-width: 100% !important;
-        }
-
-        /* Perbaiki layout untuk print */
-        .profile-photo {
-          width: 80px !important;
-          height: 80px !important;
-        }
-        .logo-row img {
-          height: 24px !important;
-          width: auto !important;
-        }
-      }
-      .profile-photo {
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        object-fit: cover;
-
-        /* Elegant effect */
-        transition: all 0.35s ease;
-
-        /* Double ring */
-        border: 3px solid #1e90ff;
-        outline: 4px solid rgba(30, 144, 255, 0.25);
-
-        /* Soft shadow */
-        box-shadow:
-          0 8px 24px rgba(0, 0, 0, 0.45),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-      }
-
-      /* Hover effect */
-      .profile-photo:hover {
-        transform: scale(1.04);
-      }
-      .profile-header {
-        position: relative;
-      }
-
-      .profile-photo::after {
-        content: '';
-        position: absolute;
-        inset: -6px;
-        border-radius: 50%;
-      }
-
-      @media (max-width: 600px) {
-        .profile-photo {
-          width: 84px;
-          height: 84px;
-        }
-      }
-
-      /* Animations */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes fadeInLeft {
-        from {
-          opacity: 0;
-          transform: translateX(-30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-
-      @keyframes fadeInRight {
-        from {
-          opacity: 0;
-          transform: translateX(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-
-      @keyframes pulse {
-        0%, 100% {
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-        }
-        50% {
-          box-shadow: 0 8px 32px rgba(30, 144, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-        }
-      }
-
-      @keyframes shimmer {
-        0% {
-          background-position: -200% 0;
-        }
-        100% {
-          background-position: 200% 0;
-        }
-      }
-
-      .card {
-        animation: fadeInUp 0.8s ease-out;
-      }
-
-      .left-col > div,
-      .right-col > div {
-        animation: fadeInLeft 0.6s ease-out;
-        animation-fill-mode: both;
-      }
-
-      .left-col > div:nth-child(1) { animation-delay: 0.1s; }
-      .left-col > div:nth-child(2) { animation-delay: 0.2s; }
-      .left-col > div:nth-child(3) { animation-delay: 0.3s; }
-      .left-col > div:nth-child(4) { animation-delay: 0.4s; }
-      .left-col > div:nth-child(5) { animation-delay: 0.5s; }
-      .left-col > div:nth-child(6) { animation-delay: 0.6s; }
-
-      .right-col > div:nth-child(1) { animation: fadeInRight 0.6s ease-out; animation-delay: 0.1s; animation-fill-mode: both; }
-      .right-col > div:nth-child(2) { animation: fadeInRight 0.6s ease-out; animation-delay: 0.2s; animation-fill-mode: both; }
-      .right-col > div:nth-child(3) { animation: fadeInRight 0.6s ease-out; animation-delay: 0.3s; animation-fill-mode: both; }
-      .right-col > div:nth-child(4) { animation: fadeInRight 0.6s ease-out; animation-delay: 0.4s; animation-fill-mode: both; }
-
-      .project {
-        animation: fadeInUp 0.5s ease-out;
-        animation-fill-mode: both;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .project:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px rgba(0, 114, 255, 0.3);
-      }
-
-      .section-title {
-        animation: fadeInUp 0.5s ease-out;
-        animation-fill-mode: both;
-      }
-
-      .profile-photo {
-        animation: pulse 3s ease-in-out infinite;
-      }
-
-      .download-btn {
-        animation: fadeInUp 0.8s ease-out 0.3s;
-        animation-fill-mode: both;
-        transition: all 0.3s ease;
-      }
-
-      .download-btn:hover {
-        transform: translateY(-2px);
-      }
-
-      .list li {
-        transition: transform 0.2s ease, color 0.2s ease;
-      }
-
-      .list li:hover {
-        transform: translateX(5px);
-        color: #fff;
-      }
-
-      .logo-row img {
-        transition: transform 0.3s ease, filter 0.3s ease;
-      }
-
-      .logo-row img:hover {
-        transform: scale(1.15);
-        filter: brightness(1.2);
-      }
-
-      /* Dropdown styles */
-      .dropdown {
-        margin-bottom: 10px;
-      }
-
-      .dropdown-header {
-        background: linear-gradient(135deg, rgba(0, 114, 255, 0.15), rgba(0, 170, 255, 0.1));
-        padding: 12px 16px;
-        border-radius: 8px;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(0, 170, 255, 0.2);
-      }
-
-      .dropdown-header:hover {
-        background: linear-gradient(135deg, rgba(0, 114, 255, 0.25), rgba(0, 170, 255, 0.15));
-        border-color: rgba(0, 170, 255, 0.4);
-      }
-
-      .dropdown-header strong {
-        color: #dff6ff;
-        font-size: 15px;
-      }
-
-      .dropdown-icon {
-        transition: transform 0.3s ease;
-        color: #bde0ff;
-        font-size: 18px;
-      }
-
-      .dropdown.open .dropdown-icon {
-        transform: rotate(180deg);
-      }
-
-      .dropdown-content {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-        background: rgba(255, 255, 255, 0.02);
-        border-radius: 0 0 8px 8px;
-        margin-top: 2px;
-      }
-
-      .dropdown.open .dropdown-content {
-        max-height: 500px;
-      }
-
-      .dropdown-content ul {
-        padding: 12px 16px 12px 32px;
-        margin: 0;
-      }
-
-      .dropdown-content li {
-        padding: 4px 0;
-        color: #d9eefc;
-        font-size: 14px;
-      }
-
-      /* Table styles */
-      .tech-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 8px;
-      }
-
-      .tech-table td {
-        padding: 8px 12px;
-        border-bottom: 1px solid rgba(0, 170, 255, 0.1);
-      }
-
-      .tech-table tr:last-child td {
-        border-bottom: none;
-      }
-
-      .tech-table td:first-child {
-        font-weight: 600;
-        color: #dff6ff;
-        width: 35%;
-      }
-
-      .tech-table td:last-child {
-        color: #d9eefc;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="card header-flex">
-      <div class="header-left">
-        <div class="profile-header">
-          <img src="assets/profile.png" alt="Foto Muhammad Fadillah Fachmi" class="profile-photo" />
-
-          <div>
-            <h1>👨‍💻 Muhammad Fadillah Fachmi</h1>
-            <h3>
-              System & Infrastructure Engineer
-            </h3>
-          </div>
-        </div>
-        <h2>
-          System & Infrastructure Engineer
-        </h2>
-        <div class="contact muted">
-          📍 Pamulang Tangerang Selatan, Indonesia &nbsp; • &nbsp; 📧 fachmy.analisprogram@gmail.com
-          &nbsp; • &nbsp; 📞 085714134580
-        </div>
-        <div style="margin-top: 12px" class="logo-row">
-          <img
-            alt="k8s"
-            src="https://img.icons8.com/color/48/000000/kubernetes.png"
-            loading="lazy"
-          />
-          <img
-            alt="docker"
-            src="https://img.icons8.com/color/48/000000/docker.png"
-            loading="lazy"
-          />
-          <img
-            alt="gitlab"
-            src="https://img.icons8.com/color/48/000000/gitlab.png"
-            loading="lazy"
-          />
-          <img
-            alt="openshift"
-            src="https://img.icons8.com/color/48/000000/openshift.png"
-            loading="lazy"
-          />
-          <img alt="linux" src="https://img.icons8.com/color/48/000000/linux.png" loading="lazy" />
-          <img
-            src="https://img.icons8.com/color/48/000000/jenkins.png"
-            alt="Jenkins Logo"
-            width="36px"
-          />
-          <img
-            src="https://img.icons8.com/color/48/000000/ansible.png"
-            alt="Ansible Logo"
-            width="36px"
-          />
-          <img
-            src="https://img.icons8.com/color/48/000000/red-hat.png"
-            alt="Red Hat Logo"
-            width="36px"
-          />
-        </div>
-      </div>
-
-      <div style="text-align: right">
-        <div style="display: flex; gap: 10px; justify-content: flex-end; align-items: center">
-          <div style="text-align: center">
-            <div style="font-weight: 700; color: #dff6ff; margin-bottom: 6px">GitHub</div>
-            <div class="qr">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://github.com/fachmi1407"
-                alt="QR GitHub"
-                loading="lazy"
-              />
-            </div>
-          </div>
-          <div style="text-align: center">
-            <div style="font-weight: 700; color: #dff6ff; margin-bottom: 6px">Website</div>
-            <div class="qr">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://fachmi1407.github.io/cv-fachmi/"
-                alt="QR Website"
-                loading="lazy"
-              />
-            </div>
-          </div>
-          <div style="text-align: center">
-            <div style="font-weight: 700; color: #dff6ff; margin-bottom: 6px">LinkedIn</div>
-            <div class="qr">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://www.linkedin.com/in/fachmy-fadillah-562965240/"
-                alt="QR LinkedIn"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="download-btn" onclick="window.print()">⬇️ Download CV (PDF)</button>
-    <button class="download-btn" onclick="downloadWordDoc()">⬇️ Download CV (Word)</button>
-    
-    <div class="card" style="margin-bottom: 22px;">
-      <div class="section-title">🌟 Profil Singkat</div>
-      <p class="list">
-        Profesional IT Infrastructure, DevOps, QA, dan Technical Engineer dengan pengalaman lebih dari 5 tahun dalam pengelolaan infrastruktur enterprise, monitoring sistem, troubleshooting, deployment aplikasi, serta maintenance server dan production environment. Berpengalaman dalam instalasi dan konfigurasi server Linux & Windows, setup RAID, integrasi storage, automation deployment, containerization (Docker & Kubernetes), serta maintenance aplikasi enterprise di lingkungan development dan production. Memiliki pemahaman cloud computing sebagai AWS Cloud Practitioner dan sedang memperdalam bidang Security Penetration Testing dan Cyber Security, termasuk monitoring security event, log analysis, dan incident handling.
-      </p>
-    </div>
-    
-    <div class="container">
-      <div class="left-col">
-               
-        <div class="section-title">📊 Distribusi Keahlian</div>
-        <div style="background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 10px; margin-bottom: 15px;">
-          <canvas id="skillChart" style="max-height: 300px;"></canvas>
-        </div>
-<div class="section-title">🛠️ Keahlian Inti (Tech Stack)</div>
-<div style="background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 10px; margin-bottom: 15px;">
-        <div class="dropdown">
-          <div class="dropdown-header" onclick="toggleDropdown(this)">
-            <strong>🔧 DevOps & Infrastructure</strong>
-            <span class="dropdown-icon">▼</span>
-          </div>
-          
-          <div class="dropdown-content">
-            <ul class="list">
-              <li>Docker</li>
-              <li>Kubernetes</li>
-              <li>Red Hat OpenShift</li>
-              <li>GitLab CI/CD</li>
-              <li>Helm</li>
-              <li>Argo CD (Basic)</li>
-              <li>Linux Server Administration (RHEL, Ubuntu, CentOS)</li>
-              <li>Windows Server Administration</li>
-              <li>Proxmox VE</li>
-              <li>Monitoring & Production Maintenance</li>
-              <li>Server Installation & Configuration</li>
-              <li>RAID Configuration & Storage Integration (NAS/SAN)</li>
-              <li>Server Hardware Troubleshooting & Maintenance</li>
-              <li>Web Server Configuration (Nginx, Apache, IIS)</li>
-              <li>SSL Certificate Installation & Management</li>
-              <li>Virtualization & Infrastructure Management</li>
-              <li>Backup & Restore Basic Administration</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="dropdown">
-          <div class="dropdown-header" onclick="toggleDropdown(this)">
-            <strong>✅ Quality Assurance</strong>
-            <span class="dropdown-icon">▼</span>
-          </div>
-          <div class="dropdown-content">
-            <ul class="list">
-              <li>Unit Testing</li>
-              <li>SIT (System Integration Testing)</li>
-              <li>UAT (User Acceptance Testing)</li>
-              <li>Regression Testing</li>
-              <li>Test Documentation & Reporting</li>
-              <li>API Troubleshooting</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="dropdown">
-          <div class="dropdown-header" onclick="toggleDropdown(this)">
-            <strong>💻 Programming & Tools</strong>
-            <span class="dropdown-icon">▼</span>
-          </div>
-          <div class="dropdown-content">
-            <ul class="list">
-              <li>Kotlin (Basic)</li>
-              <li>Bash Scripting</li>
-              <li>LAMP Stack</li>
-              <li>XAMPP</li>
-              <li>Git / GitLab</li>
-              <li>Language: PHP, YAML, JavaScript, HTML, CSS, XML, JSON, SQL</li>
-              <li>Vibes Coding</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="dropdown">
-          <div class="dropdown-header" onclick="toggleDropdown(this)">
-            <strong>🌐 Network & Security</strong>
-            <span class="dropdown-icon">▼</span>
-          </div>
-          <div class="dropdown-content">
-            <ul class="list">
-              <li>TCP/IP Networking</li>
-              <li>Subnetting & IP Addressing</li>
-              <li>Firewall Rules & Security Policy</li>
-              <li>IPTables / Basic Firewall Configuration</li>
-              <li>NAT (Network Address Translation)</li>
-              <li>Static & Basic Dynamic Routing</li>
-              <li>DNS Configuration & Troubleshooting</li>
-              <li>Reverse Proxy & Load Balancer Configuration</li>
-              <li>VPN Basic Configuration</li>
-              <li>Network Troubleshooting & Connectivity Analysis</li>
-              <li>Log Monitoring & Incident Analysis</li>
-            </ul>
-          </div>
-        </div>
-        </div>
-
-
-        <div class="section-title">� Soft Skills</div>
-        <table class="tech-table">
-          <tr>
-            <td>Komunikasi</td>
-            <td>Komunikasi efektif</td>
-          </tr>
-          <tr>
-            <td>Problem Solving</td>
-            <td>Problem solving analitis</td>
-          </tr>
-          <tr>
-            <td>Kolaborasi</td>
-            <td>Teamwork & kolaborasi DevOps</td>
-          </tr>
-          <tr>
-            <td>Manajemen</td>
-            <td>Time management</td>
-          </tr>
-          <tr>
-            <td>Adaptasi</td>
-            <td>Adaptasi cepat pada teknologi baru</td>
-          </tr>
-          <tr>
-            <td>Dokumentasi</td>
-            <td>Dokumentasi teknis yang rapi</td>
-          </tr>
-        </table>
-
-        <div class="section-title">🔍 Tech Summary</div>
-        <table class="tech-table">
-          <tr>
-            <td>CI/CD Pipeline</td>
-            <td>Implementasi dan pengelolaan CI/CD Pipeline menggunakan GitLab dan Jenkins</td>
-          </tr>
-          <tr>
-            <td>Automation Deployment</td>
-            <td>Automation deployment environment Development, Staging, hingga Production</td>
-          </tr>
-          <tr>
-            <td>Containerization</td>
-            <td>Containerization dan orchestration menggunakan Kubernetes dan Red Hat OpenShift</td>
-          </tr>
-          <tr>
-            <td>Enterprise Maintenance</td>
-            <td>Maintenance aplikasi banking enterprise, termasuk proyek CCMS BTN dan sistem pendukung operasional lainnya</td>
-          </tr>
-          <tr>
-            <td>Server Administration</td>
-            <td>Instalasi, konfigurasi, dan maintenance server Linux & Windows Server</td>
-          </tr>
-          <tr>
-            <td>Storage & RAID</td>
-            <td>Konfigurasi RAID server, storage connection, mounting NAS/SAN, serta management infrastructure server</td>
-          </tr>
-          <tr>
-            <td>Troubleshooting</td>
-            <td>Troubleshooting server, API, network connectivity, dan performa aplikasi production</td>
-          </tr>
-          <tr>
-            <td>Monitoring</td>
-            <td>Monitoring stability, reliability, resource utilization, dan availability aplikasi maupun server</td>
-          </tr>
-          <tr>
-            <td>Docker & Microservices</td>
-            <td>Pengalaman deployment aplikasi berbasis Docker dan microservices architecture</td>
-          </tr>
-          <tr>
-            <td>Security</td>
-            <td>Basic knowledge terkait security hardening, SSL certificate, reverse proxy, dan web server configuration (Nginx/IIS/Apache)</td>
-          </tr>
-          <tr>
-            <td>Virtualization</td>
-            <td>Familiar dengan environment virtualisasi dan infrastructure enterprise environment</td>
-          </tr>
-        </table>
-
-        <div class="section-title">📜 Sertifikasi</div>
-        <ul class="list">
-          <li><a href="assets/Sertifikat Engeener/P. AWS SimuLearn Cloud.pdf" target="_blank" style="color: #bfeaff">AWS Cloud Practitioner — SimuLearn (2026)</a></li>
-          <li><a href="assets/Sertifikat Engeener/R. Getting_Started_with_Cisco_Packet_Tracer_certificate_fachmy-analisprogram-gmail-com_b7cc2abb-d04b-4765-ae6b-77dc94ee3fc0.pdf" target="_blank" style="color: #bfeaff">Cisco Packet Tracer — Getting Started (2026)</a></li>
-          <li><a href="assets/Sertifikat Engeener/S. Introduction_to_Cybersecurity_certificate_fachmy-analisprogram-gmail-com_94c4d2f2-5b5b-43c6-944a-3ffb89af0226.pdf" target="_blank" style="color: #bfeaff">Introduction to Cybersecurity — Cisco (2026)</a></li>
-          <li><a href="assets/Sertifikat Engeener/J. eceset N2KC Muhammad Fadillah Fachmi.png" target="_blank" style="color: #bfeaff">ECESET N2KC — Prosperita (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/K. RedHatCertificate20251203-30-5ekzlv.pdf" target="_blank" style="color: #bfeaff">Red Hat Ansible Automation Platform: Seller (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/L. RedHatCertificate20251203-30-ohbw4u.pdf" target="_blank" style="color: #bfeaff">Red Hat Portfolio: Foundational (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/M. RedHatCertificate20251203-30-6mz04c.pdf" target="_blank" style="color: #bfeaff">Red Hat OpenShift: Seller (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/N. RedHatCertificate20251205-29-g8zwx0.pdf" target="_blank" style="color: #bfeaff">Red Hat Certificate (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/O. RedHatCertificate20251205-32-2z6yjd.pdf" target="_blank" style="color: #bfeaff">Red Hat Certificate (2025)</a></li>
-          <li><a href="assets/Sertifikat Engeener/H. KodeKloud CertifieG. d Kubernetes Administrator with Practice Tests.pdf" target="_blank" style="color: #bfeaff">CKA — Kubernetes Administrator (KodeKloud, 2023)</a></li>
-          <li><a href="assets/Sertifikat Engeener/I. Certified Kubernetes Administrator (CKA) with Practice Tests.jpg" target="_blank" style="color: #bfeaff">Kubernetes Admin — Udemy (2023)</a></li>
-          <li><a href="assets/Sertifikat Engeener/G. Udemy (RHCSA - EX200).pdf" target="_blank" style="color: #bfeaff">RHCSA — Udemy (2022)</a></li>
-          <li><a href="assets/Sertifikat Engeener/F. Certificate Docker Udemy.pdf" target="_blank" style="color: #bfeaff">Docker — Udemy (2021)</a></li>
-          <li><a href="assets/Sertifikat Engeener/C. Kotlin Dicoding.pdf" target="_blank" style="color: #bfeaff">Kotlin — Dicoding (2020)</a></li>
-          <li><a href="assets/Sertifikat Engeener/D. Basic MongoDB.pdf" target="_blank" style="color: #bfeaff">MongoDB Basic — MongoDB University (2020)</a></li>
-          <li><a href="assets/Sertifikat Engeener/E. Sertificate android kominfo.pdf" target="_blank" style="color: #bfeaff">Android Kominfo (2020)</a></li>
-          <li><a href="assets/Sertifikat Engeener/B. Ibm Storewise.pdf" target="_blank" style="color: #bfeaff">IBM — Storwize Deep Dive Enablement for Pre-sales (IBM, 2019)</a></li>
-          <li><a href="assets/Sertifikat Engeener/A. code development.jpg" target="_blank" style="color: #bfeaff">Code Indonesia (2019)</a></li>
-        </ul>
-
-        <div class="section-title">📦 Tech Logos</div>
-        <div class="logo-row">
-          <img
-            alt="k8s"
-            src="https://img.icons8.com/color/48/000000/kubernetes.png"
-            loading="lazy"
-          />
-          <img
-            alt="docker"
-            src="https://img.icons8.com/color/48/000000/docker.png"
-            loading="lazy"
-          />
-          <img
-            alt="gitlab"
-            src="https://img.icons8.com/color/48/000000/gitlab.png"
-            loading="lazy"
-          />
-          <img
-            alt="openshift"
-            src="https://img.icons8.com/color/48/000000/openshift.png"
-            loading="lazy"
-          />
-          <img alt="linux" src="https://img.icons8.com/color/48/000000/linux.png" loading="lazy" />
-          <img
-            src="https://img.icons8.com/color/48/000000/jenkins.png"
-            alt="Jenkins Logo"
-            width="36px"
-          />
-          <img
-            src="https://img.icons8.com/color/48/000000/ansible.png"
-            alt="Ansible Logo"
-            width="36px"
-          />
-          <img
-            src="https://img.icons8.com/color/48/000000/red-hat.png"
-            alt="Red Hat Logo"
-            width="36px"
-          />
-        </div>
-      </div>
-      <div class="right-col">
-        <div class="section-title">🧩 Pengalaman Kerja & Proyek Utama</div>
-        <div style="background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 10px; margin-bottom: 15px;">
-          <canvas id="experienceChart" style="max-height: 300px;"></canvas>
-        </div>
-        <div class="project">
-          <h3>🔥 2026 – Sekarang | Maintenance Aplikasi Production CCMS Versi 3</h3>
-          <ul class="list">
-            <li>Maintenance aplikasi production CCMS Versi 3 untuk memastikan operasional berjalan stabil.</li>
-            <li>Monitoring dan troubleshooting issue operasional pada environment production.</li>
-            <li>Implementasi patch dan perbaikan bug untuk meningkatkan stabilitas aplikasi.</li>
-            <li>Koordinasi dengan tim development untuk deployment update dan enhancement.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🔥 2025 – Deployment & Management of OKD (OpenShift Community Platform)</h3>
-          <!-- <div class="muted">PT Mitra Infosarana – PT Quadrant Solutions</div> -->
-          <ul class="list">
-            <li>Setup & Instalasi OKD (OpenShift Community Platform).</li>
-            <li>Deployment Aplikasi & Operational Workloads.</li>
-            <li>Mengimplementasikan CI/CD pipeline menggunakan Jenkins integrated OpenShift.</li>
-            <li>
-              Menganalisa root cause dari aplikasi yang gagal (failed scheduling, memory limit).
-            </li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>
-            🔥 2025 – Implementasi Private Cloud Storage berbasis Nextcloud (EFSS - Enterprise File
-            Sync and Share)
-          </h3>
-          <!-- <div class="muted">PT Mitra Infosarana – Klinik Suhada</div> -->
-          <ul class="list">
-            <li>
-              Menyiapkan Ubuntu Server (20.04/22.04) meliputi update, firewall, dan tuning kernel.
-            </li>
-            <li>Instalasi Docker Engine & Docker Compose sebagai environment utama.</li>
-            <li>Membuat struktur folder persistent storage untuk container Nextcloud.</li>
-            <li>Install Nextcloud Talk (Nextalk) = fitur chat, voice call, dan video meeting.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🔥 2024–2025 – DevOps & QA | PWA Replenishment PJPUR – Fase 1</h3>
-          <!-- <div class="muted">PT Mitra Infosarana – BTN</div> -->
-          <ul class="list">
-            <li>Melakukan Unit Test, SIT, UAT untuk modul PWA</li>
-            <li>Implementasi CI/CD GitLab untuk backend & frontend</li>
-            <li>Deployment ke server development dan production</li>
-            <li>Dokumentasi pipeline & source code</li>
-          </ul>
-        </div>
-
-        <div class="project">
-          <h3>🔥 2024 – DevOps & QA | CCMS – Fase 3</h3>
-          <!-- <div class="muted">PT Mitra Infosarana – BTN</div> -->
-          <ul class="list">
-            <li>QA Testing (Unit Test, SIT, UAT)</li>
-            <li>Preventive & Corrective aplikasi CCMS</li>
-            <li>Bug Fixing & Production Support</li>
-            <li>Deployment CI/CD ke production</li>
-          </ul>
-        </div>
-
-        <div class="project">
-          <h3>🔧 2023 – QA & Programmer | CCMS – Fase 2</h3>
-          <div class="muted">Testing & bug fixing, deployment improvement release</div>
-          <ul class="list">
-            <li>Mengelola siklus QA untuk patch dan perbaikan fitur CCMS.</li>
-            <li>Menjalankan eksekusi tes dan validasi hasil untuk memastikan kualitas.</li>
-            <li>Meningkatkan proses deployment dan stabilitas release.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🛠️ 2022 – Programmer | CCMS – Fase 1</h3>
-          <div class="muted">Preventive & corrective issue, bug fixing development environment</div>
-          <ul class="list">
-            <li>Memperbaiki issue teknis dan bug pada lingkungan development CCMS.</li>
-            <li>Melakukan debugging, patching, dan verifikasi fix.</li>
-            <li>Mendukung tim dalam penyiapan environment dev yang stabil.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>✅ 2021 – QA | CCMS – Fase 1</h3>
-          <div class="muted">Unit Test, SIT, UAT</div>
-          <ul class="list">
-            <li>
-              Menjalankan Unit Testing, System Integration Testing, dan User Acceptance Testing.
-            </li>
-            <li>Melakukan validasi fitur CCMS dan identifikasi regresi.</li>
-            <li>Menyusun laporan test dan rekomendasi perbaikan.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🌐 2021 – Programmer | CEWS BMKG</h3>
-          <div class="muted">Preventive & Corrective CEWS Portal & Map</div>
-          <ul class="list">
-            <li>Memperbaiki bug dan meningkatkan stabilitas portal serta peta BMKG.</li>
-            <li>Mendukung integrasi data cuaca real-time dan visualisasi peta.</li>
-            <li>Melakukan monitoring aplikasi dan perbaikan issue operasional.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🖥️ 2020 – Engineer | Migrasi Server Universitas Pertahanan</h3>
-          <div class="muted">Instalasi Proxmox IaaS, migrasi database & web perpustakaan</div>
-          <ul class="list">
-            <li>
-              Melakukan instalasi dan konfigurasi Proxmox VE untuk infrastruktur virtualisasi.
-            </li>
-            <li>Mengelola migrasi database dan website perpustakaan ke server baru.</li>
-            <li>Menangani maintenance server dan optimasi operasional.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>📊 2020 – Programmer | CEWS BMKG</h3>
-          <div class="muted">Monitoring & maintenance aplikasi CEWS</div>
-          <ul class="list">
-            <li>Memantau performa aplikasi dan mendeteksi issue proaktif.</li>
-            <li>Mengatasi masalah operasional dan menjaga aplikasi tetap berjalan.</li>
-            <li>Mendokumentasikan masalah dan tindakan perbaikan.</li>
-          </ul>
-        </div>
-        <div class="project">
-          <h3>🔧 2019 – Junior Engineer | Klimate BMKG</h3>
-          <div class="muted">Perawatan Rocks Cluster Server</div>
-          <ul class="list">
-            <li>Melakukan perawatan dan pengecekan hardware server cluster.</li>
-            <li>Mendukung kestabilan lingkungan produksi untuk sistem monitoring.</li>
-            <li>Menangani konfigurasi dan perbaikan pada server produksi.</li>
-          </ul>
-        </div>
-
-        <div class="section-title">📌 Contact & Links</div>
-        <ul class="list">
-          <li>
-            GitHub:
-            <a style="color: #bfeaff" href="https://github.com/fachmi1407" target="_blank"
-              >github.com/fachmi1407</a
-            >
-          </li>
-          <li>
-            LinkedIn:
-            <a
-              style="color: #bfeaff"
-              href="https://www.linkedin.com/in/fachmy-fadillah-562965240/"
-              target="_blank"
-              >linkedin.com/in/fachmy-fadillah-562965240</a
-            >
-          </li>
-          <li>
-            Website:
-            <a style="color: #bfeaff" href="https://fachmi1407.github.io/cv-fachmi/" target="_blank"
-              >fachmi1407.github.io/cv-fachmi</a
-            >
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <footer>Generated by Fachmi • M. Fadillah Fachmi Tech Edition</footer>
-
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('service-worker.js');
-        });
-      }
-
-      function toggleDropdown(header) {
-        const dropdown = header.parentElement;
-        dropdown.classList.toggle('open');
-      }
-
-      // Skill Distribution Chart
-      document.addEventListener('DOMContentLoaded', function() {
-        const ctx = document.getElementById('skillChart').getContext('2d');
-        
-        new Chart(ctx, {
-          type: 'radar',
-          data: {
-            labels: ['DevOps & Infrastructure', 'Quality Assurance', 'Programming & Tools', 'Network & Security'],
-            datasets: [{
-              label: 'Skill Distribution',
-              data: [17, 6, 7, 11],
-              backgroundColor: 'rgba(0, 114, 255, 0.2)',
-              borderColor: 'rgba(0, 114, 255, 1)',
-              borderWidth: 2,
-              pointBackgroundColor: 'rgba(0, 170, 255, 1)',
-              pointBorderColor: '#fff',
-              pointHoverBackgroundColor: '#fff',
-              pointHoverBorderColor: 'rgba(0, 114, 255, 1)'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            scales: {
-              r: {
-                beginAtZero: true,
-                max: 20,
-                ticks: {
-                  stepSize: 5,
-                  color: '#9fb7d9',
-                  backdropColor: 'transparent'
-                },
-                grid: {
-                  color: 'rgba(0, 170, 255, 0.1)'
-                },
-                angleLines: {
-                  color: 'rgba(0, 170, 255, 0.1)'
-                },
-                pointLabels: {
-                  color: '#dff6ff',
-                  font: {
-                    size: 12,
-                    weight: '500'
-                  }
-                }
-              }
-            },
-            plugins: {
-              legend: {
-                display: false
-              },
-              tooltip: {
-                backgroundColor: 'rgba(7, 18, 38, 0.9)',
-                titleColor: '#dff6ff',
-                bodyColor: '#d9eefc',
-                borderColor: 'rgba(0, 170, 255, 0.3)',
-                borderWidth: 1
-              }
-            }
-          }
-        });
-
-        // Work Experience Bar Chart
-        const expCtx = document.getElementById('experienceChart').getContext('2d');
-        
-        new Chart(expCtx, {
-          type: 'bar',
-          data: {
-            labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
-            datasets: [{
-              label: 'Jumlah Proyek',
-              data: [1, 2, 2, 1, 1, 2, 2, 1],
-              backgroundColor: [
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 114, 255, 0.6)',
-                'rgba(0, 170, 255, 0.8)'
-              ],
-              borderColor: 'rgba(0, 114, 255, 1)',
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            scales: {
-              y: {
-                beginAtZero: true,
-                max: 3,
-                ticks: {
-                  stepSize: 1,
-                  color: '#9fb7d9'
-                },
-                grid: {
-                  color: 'rgba(0, 170, 255, 0.1)'
-                }
-              },
-              x: {
-                ticks: {
-                  color: '#9fb7d9'
-                },
-                grid: {
-                  display: false
-                }
-              }
-            },
-            plugins: {
-              legend: {
-                display: false
-              },
-              tooltip: {
-                backgroundColor: 'rgba(7, 18, 38, 0.9)',
-                titleColor: '#dff6ff',
-                bodyColor: '#d9eefc',
-                borderColor: 'rgba(0, 170, 255, 0.3)',
-                borderWidth: 1
-              }
-            }
-          }
-        });
-      });
-
-      async function downloadWordDoc() {
-        const clone = document.body.cloneNode(true);
-        clone.querySelectorAll('.download-btn').forEach((button) => button.remove());
-        clone.querySelectorAll('script').forEach((script) => script.remove());
-        clone.querySelectorAll('.qr').forEach((qr) => qr.remove());
-
-        const images = Array.from(clone.querySelectorAll('img'));
-        await Promise.all(
-          images.map(async (img) => {
-            if (!img.src) return;
-            try {
-              const response = await fetch(img.src);
-              if (response.ok) {
-                const blob = await response.blob();
-                img.src = await blobToDataURL(blob);
-                return;
-              }
-            } catch (error) {
-              // fallback below
-            }
-            try {
-              const response = await fetch(img.src, { mode: 'no-cors' });
-              if (response.ok || response.type === 'opaque') {
-                const blob = await response.blob();
-                img.src = await blobToDataURL(blob);
-              }
-            } catch (error) {
-              // Jika gambar eksternal tidak bisa diambil, biarkan saja
-            }
-          })
-        );
-
-        const styleTags = Array.from(document.querySelectorAll('style'))
-          .map((style) => style.outerHTML)
-          .join('');
-
-        const wordStyle = `<style>
-          body { background: #fff !important; color: #000 !important; }
-          p, span, div, li, h1, h2, h3, h4, h5, h6, a { color: #000 !important; background: transparent !important; }
-          a, a:link, a:visited { color: #000 !important; text-decoration: none !important; }
-          .card, .project { background: none !important; box-shadow: none !important; border: none !important; }
-          .download-btn, .qr { display: none !important; }
-          .logo-row img, .profile-photo { max-width: 100% !important; height: auto !important; }
-          .dropdown-header strong { color: #000 !important; }
-        </style>`;
-
-        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${document.title}</title>${styleTags}${wordStyle}</head><body>${clone.innerHTML}</body></html>`;
-        const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'CV-Muhammad-Fadillah-Fachmi.doc';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      function blobToDataURL(blob) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(blob);
-        });
+    <!-- Pre-Paint Theme Loader (External, CSP-Ready) -->
+    <script src="js/theme-init.js"></script>
+
+    <!-- Cohesive Modular Stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muhammad Fadillah Fachmi",
+        "jobTitle": "System & Infrastructure Engineer",
+        "url": "https://fachmi1407.github.io/cv-fachmi/",
+        "image": "https://fachmi1407.github.io/cv-fachmi/assets/profile.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pamulang, Tangerang Selatan",
+          "addressCountry": "ID"
+        },
+        "sameAs": [
+          "https://github.com/fachmi1407",
+          "https://www.linkedin.com/in/fachmy-fadillah-562965240/"
+        ],
+        "knowsAbout": [
+          "Linux Server Administration",
+          "Windows Server Administration",
+          "Docker",
+          "Kubernetes",
+          "Red Hat OpenShift",
+          "GitLab CI/CD",
+          "Proxmox VE",
+          "Quality Assurance",
+          "Network & Security"
+        ]
       }
     </script>
+
+    <!-- Deferred Scripts (Chart.js 4.4.7 with Verified SHA-384 SRI) -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/portfolio.js"></script>
+    <script defer src="js/charts.js"></script>
+    <script defer src="js/contact-export.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <div class="container nav-inner">
+        <a class="nav-brand" href="#home">
+          <span class="nav-brand-mark" aria-hidden="true">MF</span>
+          <span>M. Fadillah Fachmi</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a class="nav-link is-active" href="#home">Beranda</a></li>
+          <li><a class="nav-link" href="#about">Profil</a></li>
+          <li><a class="nav-link" href="#skills">Keahlian</a></li>
+          <li><a class="nav-link" href="#experience">Pengalaman</a></li>
+          <li><a class="nav-link" href="#certifications">Sertifikasi</a></li>
+          <li><a class="nav-link" href="#contact">Kontak</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="btn-icon"
+            aria-label="Ubah ke mode terang"
+            aria-pressed="false"
+            title="Mode Terang"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              class="icon-moon is-hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <div class="nav-export-wrap">
+            <button
+              type="button"
+              id="navExportBtn"
+              class="btn btn-primary btn-sm"
+              aria-expanded="false"
+              aria-controls="navExportMenu"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh CV</span>
+            </button>
+            <div id="navExportMenu" class="nav-export-menu" role="menu">
+              <button
+                type="button"
+                class="nav-export-item"
+                role="menuitem"
+                data-action="export-pdf"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path
+                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                  ></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Unduh CV (PDF)</span>
+              </button>
+              <button
+                type="button"
+                class="nav-export-item"
+                role="menuitem"
+                data-action="export-word"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Unduh CV (Word .doc)</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="btn-icon nav-menu-toggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reading-progress" aria-hidden="true">
+        <div id="readingProgressBar" class="reading-progress-bar"></div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer">
+        <ul class="mobile-drawer-links">
+          <li><a class="nav-link" href="#home">Beranda</a></li>
+          <li><a class="nav-link" href="#about">Profil</a></li>
+          <li><a class="nav-link" href="#skills">Keahlian</a></li>
+          <li><a class="nav-link" href="#experience">Pengalaman</a></li>
+          <li><a class="nav-link" href="#certifications">Sertifikasi</a></li>
+          <li><a class="nav-link" href="#contact">Kontak</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="export-pdf">
+            Unduh CV (PDF)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-word">
+            Unduh Word
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- HERO SECTION -->
+      <header id="home" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-identity">
+                <picture>
+                  <source srcset="assets/profile.webp" type="image/webp" />
+                  <img
+                    src="assets/profile.png"
+                    alt="Foto profil Muhammad Fadillah Fachmi"
+                    width="104"
+                    height="104"
+                    class="profile-photo"
+                    fetchpriority="high"
+                  />
+                </picture>
+                <div>
+                  <h1>Muhammad Fadillah Fachmi</h1>
+                  <p class="hero-role">System &amp; Infrastructure Engineer • DevOps &amp; QA</p>
+                  <div class="hero-meta">
+                    <span class="hero-meta-item">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      <span>Pamulang, Tangerang Selatan</span>
+                    </span>
+                    <a class="hero-meta-item" href="#contact" title="Buka bagian Kontak untuk menampilkan atau menyalin email">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                        ></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                      <span id="heroEmailText">f*****m@gmail.com</span>
+                    </a>
+                    <a class="hero-meta-item" href="#contact" title="Buka bagian Kontak untuk menampilkan atau menyalin telepon">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                        ></path>
+                      </svg>
+                      <span id="heroPhoneText">0857-****-4580</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <p class="hero-lead">
+                Merancang, mengotomasi, dan menjaga keandalan infrastruktur enterprise Linux &amp;
+                Windows, orkestrasi container (Kubernetes, Red Hat OpenShift, Docker), serta alur
+                deployment CI/CD di lingkungan production.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#contact">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Hubungi Saya</span>
+                </a>
+                <button type="button" class="btn btn-secondary" data-action="export-pdf">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Unduh CV (PDF)</span>
+                </button>
+                <button type="button" class="btn btn-ghost" data-action="export-word">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span>Unduh Word</span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="hero-summary-panel" aria-label="Ringkasan pengalaman dan teknologi inti">
+              <div class="metrics-list">
+                <div>
+                  <div class="metric-value">5+ Tahun</div>
+                  <div class="metric-label">Infrastructure &amp; DevOps</div>
+                </div>
+                <div>
+                  <div class="metric-value">12</div>
+                  <div class="metric-label">Proyek Enterprise &amp; Gov</div>
+                </div>
+                <div>
+                  <div class="metric-value">18</div>
+                  <div class="metric-label">Sertifikasi Terverifikasi</div>
+                </div>
+                <div>
+                  <div class="metric-value">41</div>
+                  <div class="metric-label">Keahlian Teknis Inti</div>
+                </div>
+              </div>
+
+              <div class="panel-label">Teknologi Utama</div>
+              <ul class="stack-inline">
+                <li><span class="stack-dot"></span>Kubernetes</li>
+                <li><span class="stack-dot"></span>Red Hat OpenShift</li>
+                <li><span class="stack-dot"></span>Docker</li>
+                <li><span class="stack-dot"></span>GitLab CI/CD</li>
+                <li><span class="stack-dot"></span>Jenkins</li>
+                <li><span class="stack-dot"></span>Linux (RHEL / Ubuntu)</li>
+                <li><span class="stack-dot"></span>Proxmox VE</li>
+                <li><span class="stack-dot"></span>Ansible</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <!-- ABOUT & CAPABILITIES SECTION (Flat Layout, No Nested Card-in-Card) -->
+      <section id="about" class="section reveal" aria-labelledby="aboutHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Profil Profesional</span>
+              <h2 id="aboutHeading">Latar Belakang &amp; Kapabilitas Teknis</h2>
+            </div>
+          </div>
+
+          <div class="about-top-grid">
+            <div>
+              <h3 class="subheading">Tentang Saya</h3>
+              <p class="about-text">
+                Berpengalaman lebih dari 5 tahun menangani operasional server, instalasi &amp;
+                konfigurasi RAID, integrasi storage NAS/SAN, virtualisasi, serta maintenance
+                aplikasi enterprise di sektor perbankan dan pemerintahan dari tahap development
+                hingga production. Memegang pemahaman cloud computing sebagai AWS Cloud
+                Practitioner dan saat ini memperdalam bidang Cyber Security serta Penetration
+                Testing, meliputi monitoring security event, log analysis, dan incident handling.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="subheading">Kompetensi Kerja</h3>
+              <ul class="soft-skills-list">
+                <li class="soft-skill-item">
+                  <strong>Komunikasi</strong>
+                  <span>Komunikasi teknis yang efektif</span>
+                </li>
+                <li class="soft-skill-item">
+                  <strong>Problem Solving</strong>
+                  <span>Analisis akar masalah terstruktur</span>
+                </li>
+                <li class="soft-skill-item">
+                  <strong>Kolaborasi</strong>
+                  <span>Teamwork lintas Dev, QA &amp; Ops</span>
+                </li>
+                <li class="soft-skill-item">
+                  <strong>Manajemen Waktu</strong>
+                  <span>Prioritas insiden &amp; rilis terukur</span>
+                </li>
+                <li class="soft-skill-item">
+                  <strong>Adaptasi</strong>
+                  <span>Cepat mengadopsi teknologi baru</span>
+                </li>
+                <li class="soft-skill-item">
+                  <strong>Dokumentasi</strong>
+                  <span>Dokumentasi sistem &amp; SOP rapi</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="subheading">Ringkasan Kapabilitas</h3>
+          <div class="capabilities-grid">
+            <div class="capability-card">
+              <h3>CI/CD Pipeline</h3>
+              <p>Implementasi dan pengelolaan pipeline CI/CD menggunakan GitLab dan Jenkins.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Automation Deployment</h3>
+              <p>Otomasi deployment environment Development, Staging, hingga Production.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Containerization</h3>
+              <p>Containerization dan orkestrasi menggunakan Docker, Kubernetes, dan OpenShift.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Enterprise Maintenance</h3>
+              <p>
+                Maintenance aplikasi perbankan enterprise (CCMS BTN) serta sistem operasional
+                pendukung.
+              </p>
+            </div>
+            <div class="capability-card">
+              <h3>Server Administration</h3>
+              <p>Instalasi, konfigurasi, dan pemeliharaan server Linux &amp; Windows Server.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Storage &amp; RAID</h3>
+              <p>Konfigurasi RAID server, storage connection, serta mounting NAS/SAN.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Troubleshooting</h3>
+              <p>Diagnosa server, API, konektivitas jaringan, dan performa aplikasi production.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Monitoring</h3>
+              <p>Pemantauan stabilitas, reliabilitas, utilisasi resource, dan ketersediaan layanan.</p>
+            </div>
+            <div class="capability-card">
+              <h3>Security &amp; Web Server</h3>
+              <p>
+                Hardening dasar, manajemen SSL, reverse proxy, serta konfigurasi Nginx, Apache, dan
+                IIS.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS HUB SECTION -->
+      <section id="skills" class="section reveal" aria-labelledby="skillsHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Kompetensi Teknis</span>
+              <h2 id="skillsHeading">Keahlian Inti &amp; Distribusi Tech Stack</h2>
+            </div>
+            <div
+              id="skillFilterBar"
+              class="filter-bar"
+              role="group"
+              aria-label="Filter kategori keahlian"
+            ></div>
+          </div>
+
+          <div class="skills-layout">
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>Distribusi Keahlian</h3>
+                <span class="muted text-xs">4 Domain</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas
+                  id="skillChart"
+                  aria-label="Radar chart distribusi keahlian teknis"
+                  role="img"
+                ></canvas>
+                <div id="skillChartFallback" class="chart-fallback"></div>
+              </div>
+            </div>
+
+            <div id="skillAccordionList" class="skill-accordion-list"></div>
+          </div>
+
+          <noscript>
+            <div class="noscript-box">
+              <strong>Daftar Keahlian Inti:</strong> DevOps &amp; Infrastructure (Docker,
+              Kubernetes, Red Hat OpenShift, GitLab CI/CD, Helm, Argo CD, Linux RHEL/Ubuntu/CentOS,
+              Windows Server, Proxmox VE, RAID &amp; NAS/SAN, Nginx/Apache/IIS, SSL), Quality
+              Assurance (Unit Test, SIT, UAT, Regression, API Troubleshooting), Programming &amp;
+              Tools (Bash, PHP, YAML, JavaScript, SQL, Git/GitLab, LAMP), serta Network &amp;
+              Security (TCP/IP, Firewall/IPTables, NAT, Routing, DNS, Reverse Proxy, VPN, Log
+              Analysis).
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & PROJECTS SECTION -->
+      <section id="experience" class="section reveal" aria-labelledby="experienceHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Rekam Jejak Proyek</span>
+              <h2 id="experienceHeading">Pengalaman Kerja &amp; Proyek Utama</h2>
+              <p class="section-lead">12 proyek infrastruktur, DevOps, QA, dan maintenance enterprise (2019–2026).</p>
+            </div>
+          </div>
+
+          <!-- Preserved internal client references per project:
+               2025 OKD: PT Mitra Infosarana – PT Quadrant Solutions
+               2025 Nextcloud: PT Mitra Infosarana – Klinik Suhada
+               2024-2025 PWA PJPUR: PT Mitra Infosarana – BTN
+               2024 CCMS Fase 3: PT Mitra Infosarana – BTN -->
+
+          <div class="card exp-chart-strip">
+            <div class="chart-header mb-2">
+              <span class="panel-label mb-1">Distribusi Proyek per Tahun (2019 – 2026)</span>
+              <span class="muted text-xs">12 Proyek</span>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap--slim">
+              <canvas
+                id="experienceChart"
+                aria-label="Bar chart jumlah proyek per tahun 2019 sampai 2026"
+                role="img"
+              ></canvas>
+              <div id="experienceChartFallback" class="chart-fallback"></div>
+            </div>
+          </div>
+
+          <div class="exp-controls">
+            <div
+              id="projectFilterBar"
+              class="filter-bar"
+              role="group"
+              aria-label="Filter kategori proyek"
+            ></div>
+            <div class="search-box">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="projectSearchInput" class="sr-only">Cari proyek atau teknologi</label>
+              <input
+                type="search"
+                id="projectSearchInput"
+                class="search-input"
+                placeholder="Cari proyek, peran, atau stack..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div id="projectTimeline" class="timeline"></div>
+
+          <noscript>
+            <div class="noscript-box">
+              <strong>Proyek Utama (2019–2026):</strong> CCMS Versi 3 Production Maintenance (2026),
+              OKD OpenShift &amp; Jenkins CI/CD (2025), Nextcloud Private Cloud EFSS + Docker
+              (2025), PWA Replenishment PJPUR GitLab CI/CD &amp; QA (2024–2025), CCMS Fase 1–3
+              (2021–2024), CEWS BMKG (2020–2021), Migrasi Server Proxmox VE Universitas Pertahanan
+              (2020), dan Klimate BMKG Rocks Cluster (2019).
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS SECTION -->
+      <section id="certifications" class="section reveal" aria-labelledby="certsHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Kredensial Terverifikasi</span>
+              <h2 id="certsHeading">Sertifikasi Profesional</h2>
+              <p class="section-lead">
+                18 sertifikasi resmi di bidang Cloud, Kubernetes, Red Hat, Docker, Cybersecurity,
+                Networking, dan Storage.
+              </p>
+            </div>
+            <div
+              id="certFilterBar"
+              class="filter-bar"
+              role="group"
+              aria-label="Filter kategori sertifikasi"
+            ></div>
+          </div>
+
+          <div id="certGrid" class="cert-grid"></div>
+
+          <div id="certToggleWrap" class="cert-footer-actions is-hidden">
+            <button type="button" id="certToggleBtn" class="btn btn-secondary" aria-expanded="false">
+              Lihat Semua 18 Sertifikat
+            </button>
+          </div>
+
+          <noscript>
+            <div class="noscript-box">
+              Tersedia 18 file sertifikat terverifikasi (AWS Cloud Practitioner, Cisco Cybersecurity
+              &amp; Packet Tracer, 5× Red Hat, CKA KodeKloud &amp; Udemy, RHCSA, Docker, ECESET
+              N2KC, IBM Storwize, MongoDB, Kotlin, Android Kominfo, Code Indonesia). Aktifkan
+              JavaScript untuk membuka filter dan pratinjau.
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section reveal" aria-labelledby="contactHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Kontak</span>
+              <h2 id="contactHeading">Hubungi &amp; Tautan Profesional</h2>
+              <p class="section-lead">
+                Email dan nomor telepon disamarkan untuk mencegah spam otomatis — klik
+                <strong>Tampilkan</strong> atau langsung <strong>Salin</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-cards-stack">
+              <div class="contact-reveal-card">
+                <span class="contact-reveal-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Email</span>
+                </span>
+                <div id="contactEmailValue" class="contact-reveal-value is-masked">
+                  f*****m@gmail.com
+                </div>
+                <div class="contact-reveal-actions">
+                  <button
+                    type="button"
+                    id="toggleEmailBtn"
+                    class="btn btn-secondary btn-sm"
+                    aria-expanded="false"
+                  >
+                    Tampilkan
+                  </button>
+                  <button type="button" id="copyEmailBtn" class="btn btn-ghost btn-sm">
+                    Salin Email
+                  </button>
+                  <a id="directEmailLink" class="btn btn-primary btn-sm" hidden>Kirim Email</a>
+                </div>
+              </div>
+
+              <div class="contact-reveal-card">
+                <span class="contact-reveal-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                  <span>Telepon / WhatsApp</span>
+                </span>
+                <div id="contactPhoneValue" class="contact-reveal-value is-masked">
+                  0857-****-4580
+                </div>
+                <div class="contact-reveal-actions">
+                  <button
+                    type="button"
+                    id="togglePhoneBtn"
+                    class="btn btn-secondary btn-sm"
+                    aria-expanded="false"
+                  >
+                    Tampilkan
+                  </button>
+                  <button type="button" id="copyPhoneBtn" class="btn btn-ghost btn-sm">
+                    Salin Nomor
+                  </button>
+                  <a id="directPhoneLink" class="btn btn-primary btn-sm" hidden>Hubungi</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-cards-stack">
+              <div class="social-links-grid">
+                <a
+                  class="social-link-card"
+                  href="https://github.com/fachmi1407"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                      ></path>
+                    </svg>
+                    <span>GitHub</span>
+                  </strong>
+                  <span>github.com/fachmi1407</span>
+                </a>
+
+                <a
+                  class="social-link-card"
+                  href="https://www.linkedin.com/in/fachmy-fadillah-562965240/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                      ></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    <span>LinkedIn</span>
+                  </strong>
+                  <span>fachmy-fadillah-562965240</span>
+                </a>
+
+                <a
+                  class="social-link-card"
+                  href="https://fachmi1407.github.io/cv-fachmi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                      ></path>
+                    </svg>
+                    <span>Website</span>
+                  </strong>
+                  <span>fachmi1407.github.io/cv-fachmi</span>
+                </a>
+              </div>
+
+              <div class="github-card">
+                <div class="github-card-head">
+                  <div>
+                    <div class="panel-label mb-1">Repository Publik GitHub</div>
+                    <strong>@fachmi1407</strong>
+                  </div>
+                  <div class="github-stats">
+                    <span id="ghReposCount">Public Repositories</span>
+                    <span id="ghFollowersCount">Profil Aktif</span>
+                  </div>
+                </div>
+                <ul
+                  id="ghReposList"
+                  class="github-repos-grid is-hidden"
+                  aria-label="Daftar repository GitHub terbaru"
+                ></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Executive Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; Muhammad Fadillah Fachmi — Pamulang, Tangerang Selatan, Indonesia</p>
+        <div class="footer-links">
+          <a href="https://github.com/fachmi1407" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a
+            href="https://www.linkedin.com/in/fachmy-fadillah-562965240/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div
+      id="projectModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div id="projectModalBadges" class="project-badges mb-2"></div>
+            <h3 id="projectModalTitle">Detail Proyek</h3>
+          </div>
+          <button
+            type="button"
+            id="projectModalClose"
+            class="btn-icon"
+            aria-label="Tutup detail proyek"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-section">
+            <h4>Ringkasan</h4>
+            <p id="projectModalSummary" class="muted"></p>
+          </div>
+
+          <div id="projectModalChallengeWrap" class="modal-section is-hidden">
+            <h4>Tantangan &amp; Ruang Lingkup</h4>
+            <p id="projectModalChallenge"></p>
+          </div>
+
+          <div id="projectModalSolutionWrap" class="modal-section is-hidden">
+            <h4>Pendekatan Teknis</h4>
+            <p id="projectModalSolution"></p>
+          </div>
+
+          <div id="projectModalArchWrap" class="modal-section is-hidden">
+            <h4>Arsitektur Logis</h4>
+            <div id="projectModalArchDiagram" class="arch-diagram-box"></div>
+          </div>
+
+          <div class="modal-section">
+            <h4>Tanggung Jawab Utama</h4>
+            <ul id="projectModalResponsibilities" class="modal-list"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h4>Teknologi &amp; Cakupan</h4>
+            <ul id="projectModalStack" class="tag-list"></ul>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="projectModalPrev" class="btn btn-ghost btn-sm">
+            &larr; Proyek Sebelumnya
+          </button>
+          <button type="button" id="projectModalNext" class="btn btn-secondary btn-sm">
+            Proyek Berikutnya &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Image Lightbox Modal -->
+    <div
+      id="certLightbox"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="certLightboxTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog lightbox-dialog">
+        <div class="modal-header">
+          <div>
+            <h3 id="certLightboxTitle">Pratinjau Sertifikat</h3>
+            <p id="certLightboxSubtitle" class="muted text-sm mt-1"></p>
+          </div>
+          <button
+            type="button"
+            id="certLightboxClose"
+            class="btn-icon"
+            aria-label="Tutup pratinjau sertifikat"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-media">
+          <img id="certLightboxImg" alt="Pratinjau gambar sertifikat" />
+        </div>
+
+        <div class="modal-footer">
+          <span class="muted text-xs">Tekan ESC untuk menutup</span>
+          <a
+            id="certLightboxOpen"
+            class="btn btn-primary btn-sm"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka Resolusi Penuh
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back-to-Top -->
+    <button
+      type="button"
+      id="backToTopBtn"
+      class="back-to-top"
+      aria-label="Kembali ke atas"
+      title="Kembali ke atas"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- Live Toast Region (Bottom-Right, Non-Overlapping) -->
+    <div class="toast-region" aria-live="polite" aria-atomic="true">
+      <div id="toastMessage" class="toast"></div>
+    </div>
   </body>
 </html>

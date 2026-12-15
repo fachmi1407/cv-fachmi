@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fachmi1407.github.io/cv-fachmi/sitemap.xml
