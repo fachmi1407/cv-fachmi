@@ -1,14 +1,69 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Offline</title>
-<style>
-body{background:#071226;color:white;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
-</style>
-</head>
-<body>
-<h2>📡 Offline<br>Silakan cek koneksi internet</h2>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline — CV Muhammad Fadillah Fachmi</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: #060e1f;
+        color: #f1f5f9;
+        text-align: center;
+      }
+      .offline-card {
+        max-width: 420px;
+        padding: 32px 24px;
+        border-radius: 16px;
+        background: #0c1b36;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.5);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 1.4rem;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+      button {
+        min-height: 44px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        background: #0072ff;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0ea5e9;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="offline-card">
+      <h1>Koneksi Terputus</h1>
+      <p>
+        Anda sedang offline. Silakan periksa koneksi internet lalu muat ulang halaman untuk membuka
+        portfolio Muhammad Fadillah Fachmi.
+      </p>
+      <button type="button" id="offlineRetryBtn">Coba Lagi</button>
+    </main>
+    <script>
+      document.getElementById('offlineRetryBtn').addEventListener('click', function () {
+        window.location.reload();
+      });
+    </script>
+  </body>
 </html>

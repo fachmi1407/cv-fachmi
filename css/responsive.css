@@ -1,0 +1,152 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS — 1024px, 900px, 768px, 600px, 390px, 360px
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .about-top-grid,
+  .skills-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .capabilities-grid,
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-export-wrap {
+    display: none;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .capabilities-grid,
+  .cert-grid,
+  .social-links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: var(--space-5);
+  }
+
+  .hero-identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .profile-photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .soft-skills-list,
+  .github-repos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .project-card {
+    padding: var(--space-4);
+  }
+
+  .project-card::before {
+    left: -19px;
+  }
+
+  .card,
+  .hero-summary-panel {
+    padding: var(--space-4);
+  }
+
+  .modal-backdrop {
+    padding: var(--space-3);
+  }
+
+  .modal-dialog {
+    padding: var(--space-5);
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .mobile-drawer-actions {
+    grid-template-columns: 1fr;
+  }
+
+  /* WCAG Touch Target Compliance (>= 44px on mobile) */
+  .btn-sm,
+  .filter-pill {
+    min-height: 44px;
+    padding: 9px 14px;
+  }
+
+  .toast-region {
+    right: 12px;
+    left: 12px;
+    bottom: 72px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding-inline: 12px;
+  }
+
+  .metric-value {
+    font-size: 1.25rem;
+  }
+
+  .nav-brand span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}

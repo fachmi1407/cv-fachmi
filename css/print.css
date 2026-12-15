@@ -1,0 +1,149 @@
+/* ==========================================================================
+   PRINT STYLESHEET — Clean ATS/PDF CV Output via window.print()
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Hide interactive web-only chrome */
+  .site-nav,
+  .reading-progress,
+  .mobile-drawer,
+  .hero-actions,
+  .filter-bar,
+  .exp-controls,
+  .project-detail-btn,
+  .cert-card-actions,
+  .cert-footer-actions,
+  .contact-reveal-actions,
+  .github-card,
+  .back-to-top,
+  .toast-region,
+  .modal-backdrop,
+  .skip-link,
+  .site-footer {
+    display: none !important;
+  }
+
+  .cert-card.is-collapsed-item {
+    display: flex !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .section,
+  .hero {
+    padding-block: 10px !important;
+  }
+
+  .card,
+  .hero-summary-panel,
+  .project-card,
+  .cert-card,
+  .skill-group,
+  .capability-card,
+  .contact-reveal-card,
+  .social-link-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+
+  .hero-card::before {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  .metric-value,
+  .contact-reveal-value,
+  a {
+    color: #000000 !important;
+  }
+
+  .muted,
+  .section-subtitle,
+  .hero-lead,
+  .about-text,
+  .project-summary,
+  .project-highlights,
+  .cert-issuer,
+  .capability-card p {
+    color: #222222 !important;
+  }
+
+  .badge,
+  .tag,
+  .skill-chip,
+  .stack-pill {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .skills-layout,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .timeline {
+    padding-left: 0 !important;
+  }
+
+  .timeline::before,
+  .project-card::before {
+    display: none !important;
+  }
+
+  /* Expand all skill categories automatically for print */
+  .skill-group-panel {
+    display: block !important;
+    grid-template-rows: 1fr !important;
+  }
+
+  .skill-chevron {
+    display: none !important;
+  }
+
+  .profile-photo {
+    width: 76px !important;
+    height: 76px !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  canvas {
+    max-height: 220px !important;
+  }
+
+  /* Ensure reveal sections are visible */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
