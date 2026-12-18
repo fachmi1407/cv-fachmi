@@ -14,10 +14,12 @@
     line-height: 1.45 !important;
   }
 
-  /* Hide interactive web-only chrome */
+  /* Hide interactive & decorative web-only chrome */
   .site-nav,
   .reading-progress,
   .mobile-drawer,
+  .cosmic-backdrop,
+  .motion-toggle,
   .hero-actions,
   .filter-bar,
   .exp-controls,
@@ -46,6 +48,7 @@
   .section,
   .hero {
     padding-block: 10px !important;
+    border-top-color: #d1d5db !important;
   }
 
   .card,
@@ -54,17 +57,41 @@
   .cert-card,
   .skill-group,
   .capability-card,
+  .featured-project-row,
   .contact-reveal-card,
   .social-link-card {
     background: #ffffff !important;
     color: #000000 !important;
     box-shadow: none !important;
-    border: 1px solid #d1d5db !important;
+    border-color: #d1d5db !important;
     break-inside: avoid;
   }
 
-  .hero-card::before {
-    display: none !important;
+  .metrics-list {
+    grid-template-columns: repeat(4, 1fr) !important;
+    border-color: #d1d5db !important;
+  }
+
+  .metric-item {
+    padding: 8px 10px !important;
+    border-color: #d1d5db !important;
+  }
+
+  h1 {
+    font-size: 24pt !important;
+    line-height: 1.1 !important;
+  }
+
+  h2 {
+    font-size: 14pt !important;
+  }
+
+  .metric-value {
+    font-size: 16pt !important;
+  }
+
+  .featured-project-title {
+    font-size: 12pt !important;
   }
 
   h1,
@@ -72,34 +99,41 @@
   h3,
   h4,
   strong,
+  .hero-role,
+  .section-kicker,
+  .subheading,
+  .panel-label,
   .metric-value,
+  .featured-project-num,
+  .featured-project-trigger,
   .contact-reveal-value,
   a {
     color: #000000 !important;
   }
 
   .muted,
-  .section-subtitle,
+  .section-lead,
   .hero-lead,
   .about-text,
   .project-summary,
   .project-highlights,
   .cert-issuer,
-  .capability-card p {
+  .capability-card p,
+  .featured-project-stack,
+  .featured-project-outcome,
+  .featured-project-year {
     color: #222222 !important;
   }
 
   .badge,
   .tag,
-  .skill-chip,
-  .stack-pill {
+  .skill-chip {
     background: #f3f4f6 !important;
     color: #111827 !important;
     border: 1px solid #d1d5db !important;
   }
 
-  .hero-grid,
-  .about-grid,
+  .about-top-grid,
   .skills-layout,
   .contact-grid {
     grid-template-columns: 1fr !important;
@@ -108,16 +142,7 @@
 
   .cert-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 8px !important;
-  }
-
-  .timeline {
-    padding-left: 0 !important;
-  }
-
-  .timeline::before,
-  .project-card::before {
-    display: none !important;
+    gap: 8px 16px !important;
   }
 
   /* Expand all skill categories automatically for print */
@@ -131,9 +156,9 @@
   }
 
   .profile-photo {
-    width: 76px !important;
-    height: 76px !important;
-    outline: none !important;
+    width: 72px !important;
+    height: 72px !important;
+    filter: grayscale(100%) !important;
     box-shadow: none !important;
   }
 

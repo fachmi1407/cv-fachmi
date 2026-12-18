@@ -283,6 +283,8 @@
 
     // Targeted icon/chrome stripping (preserves non-icon content SVGs)
     const stripSelectors = [
+      '.cosmic-backdrop',
+      '.motion-toggle',
       '.hero-actions',
       '.filter-bar',
       '.exp-controls',
@@ -313,16 +315,16 @@
 
     const wordStyles = `
       <style>
-        body { font-family: Calibri, Arial, sans-serif; color: #111827; background: #ffffff; line-height: 1.45; font-size: 10.5pt; }
-        h1 { font-size: 18pt; margin-bottom: 4px; color: #0f172a; }
-        h2 { font-size: 13pt; margin-top: 16px; margin-bottom: 6px; color: #005bb5; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
-        h3 { font-size: 11pt; margin-top: 10px; margin-bottom: 4px; color: #0f172a; }
-        p, li { color: #1f2937; }
+        body { font-family: Calibri, Arial, sans-serif; color: #1a1814; background: #ffffff; line-height: 1.45; font-size: 10.5pt; }
+        h1 { font-size: 18pt; margin-bottom: 4px; color: #1a1814; }
+        h2 { font-size: 13pt; margin-top: 16px; margin-bottom: 6px; color: #b83a0c; border-bottom: 1px solid #d6d1c4; padding-bottom: 4px; }
+        h3 { font-size: 11pt; margin-top: 10px; margin-bottom: 4px; color: #1a1814; }
+        p, li { color: #3a352d; }
         ul { margin: 4px 0 8px 18px; }
-        .badge, .tag, .skill-chip { display: inline-block; margin-right: 6px; font-size: 9pt; color: #0f172a; }
+        .badge, .tag, .skill-chip { display: inline-block; margin-right: 6px; font-size: 9pt; color: #1a1814; }
         .profile-photo { width: 84px; height: 84px; border-radius: 50%; }
-        .project-card, .cert-card, .capability-card, .skill-group { margin-bottom: 10px; padding: 8px; border: 1px solid #e2e8f0; }
-        a { color: #005bb5; text-decoration: none; }
+        .project-card, .cert-card, .capability-card, .featured-project-row, .skill-group { margin-bottom: 10px; padding: 8px; border-bottom: 1px solid #d6d1c4; }
+        a { color: #b83a0c; text-decoration: none; }
       </style>
     `;
 

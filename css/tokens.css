@@ -1,59 +1,69 @@
 /* ==========================================================================
-   DESIGN TOKENS — Cyber Blue Enterprise Navy (Dark Default + Light Theme)
+   DESIGN TOKENS — Cosmic Night Sky (Andromeda Default, Supernova & Light)
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* Brand & Accent — Preserved Cyber Blue Identity */
-  --color-primary: #0ea5e9;
-  --color-primary-strong: #0072ff;
-  --color-primary-hover: #38bdf8;
-  --color-primary-soft: rgba(14, 165, 233, 0.14);
-  --color-accent: #22d3ee;
+  /* Brand & Accent — Single Warm Gold Accent (Andromeda) */
+  --color-primary: #f2b872;
+  --color-primary-strong: #f2b872;
+  --color-primary-hover: #f7cc96;
+  --color-primary-soft: rgba(242, 184, 114, 0.12);
+  --color-accent: #f2b872;
 
-  /* Surfaces */
-  --color-bg: #060e1f;
-  --color-bg-alt: #081329;
-  --color-surface: #0c1b36;
-  --color-surface-elevated: #102447;
-  --color-surface-hover: #142c57;
-  --color-surface-glass: rgba(6, 14, 31, 0.84);
-  --color-card-gradient: linear-gradient(145deg, #0b1c3b 0%, #0e244d 100%);
-  --color-hero-gradient: radial-gradient(circle at 15% 10%, rgba(0, 114, 255, 0.22), transparent 48%),
-    radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 44%);
+  /* Surfaces — Deep Cosmic Night Sky (Flat, Zero Card Gradients) */
+  --color-bg: #05060f;
+  --color-bg-alt: #090a17;
+  --color-surface: #0b0c1a;
+  --color-surface-elevated: #111327;
+  --color-surface-hover: #171933;
+  --color-surface-glass: rgba(5, 6, 15, 0.88);
+  --color-card-gradient: #0b0c1a;
+  --color-hero-gradient: none;
 
-  /* Borders */
-  --color-border: rgba(56, 189, 248, 0.16);
-  --color-border-strong: rgba(56, 189, 248, 0.42);
-  --color-divider: rgba(148, 163, 184, 0.14);
+  /* Borders & Hairlines */
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(242, 184, 114, 0.48);
+  --color-divider: rgba(255, 255, 255, 0.16);
 
-  /* Typography */
-  --color-text: #f1f5f9;
-  --color-text-secondary: #cbd5e1;
-  --color-muted: #94a3b8;
-  --color-heading: #f8fafc;
-  --color-on-primary: #ffffff;
+  /* Typography — WCAG AA+ (>= 4.5:1) */
+  --color-text: #ece9f7;
+  --color-text-secondary: #cfcae3;
+  --color-muted: #a8a2c2;
+  --color-heading: #f5f3fc;
+  --color-on-primary: #05060f;
 
   /* Semantic Status */
-  --color-success: #10b981;
-  --color-success-soft: rgba(16, 185, 129, 0.15);
-  --color-warning: #f59e0b;
-  --color-danger: #f43f5e;
+  --color-success: #52c99b;
+  --color-success-soft: rgba(82, 201, 155, 0.14);
+  --color-warning: #f2b872;
+  --color-danger: #f07b8a;
 
-  /* Chart Palette */
-  --chart-grid: rgba(56, 189, 248, 0.14);
-  --chart-tick: #94a3b8;
-  --chart-label: #e2e8f0;
-  --chart-fill: rgba(14, 165, 233, 0.24);
-  --chart-stroke: #38bdf8;
-  --chart-bar: rgba(0, 114, 255, 0.72);
-  --chart-bar-active: rgba(34, 211, 238, 0.9);
-  --chart-tooltip-bg: rgba(6, 14, 31, 0.95);
+  /* Cosmic Hero Backdrop Tokens */
+  --cosmic-star-color: rgba(236, 233, 247, 0.92);
+  --cosmic-star-warm: rgba(242, 184, 114, 0.9);
+  --cosmic-core-inner: rgba(242, 184, 114, 0.46);
+  --cosmic-core-mid: rgba(217, 115, 58, 0.28);
+  --cosmic-core-outer: rgba(110, 62, 174, 0.22);
+  --cosmic-nebula-a: rgba(124, 58, 178, 0.22);
+  --cosmic-nebula-b: rgba(55, 76, 168, 0.2);
+  --cosmic-ring-color: rgba(242, 184, 114, 0.52);
+
+  /* Chart Palette — Single Warm Gold Accent */
+  --chart-grid: rgba(255, 255, 255, 0.14);
+  --chart-tick: #a8a2c2;
+  --chart-label: #ece9f7;
+  --chart-fill: rgba(242, 184, 114, 0.2);
+  --chart-stroke: #f2b872;
+  --chart-bar: rgba(242, 184, 114, 0.46);
+  --chart-bar-active: rgba(242, 184, 114, 0.92);
+  --chart-tooltip-bg: rgba(5, 6, 15, 0.96);
 
   /* Typography Families */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
   /* Layout & Spacing (8px base) */
   --container-max: 1180px;
@@ -67,17 +77,17 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-card: 16px;
+  /* Radii — Restrained Editorial Geometry */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-card: 4px;
   --radius-pill: 9999px;
 
-  /* Elevation */
-  --shadow-sm: 0 4px 12px rgba(2, 6, 23, 0.3);
-  --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.45);
-  --shadow-hover: 0 18px 40px rgba(0, 114, 255, 0.22);
-  --shadow-modal: 0 24px 64px rgba(2, 6, 23, 0.72);
+  /* Elevation — Flat Surface System (Zero Card Shadows) */
+  --shadow-sm: none;
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
 
   /* Motion */
   --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -91,49 +101,103 @@
   --z-toast: 400;
 }
 
+/* Optional Palette Variant — Supernova (data-palette="supernova" on <html>) */
+[data-palette="supernova"] {
+  --color-primary: #ff8a5c;
+  --color-primary-strong: #ff8a5c;
+  --color-primary-hover: #ffa480;
+  --color-primary-soft: rgba(255, 138, 92, 0.13);
+  --color-accent: #ff8a5c;
+
+  --color-bg: #0a0508;
+  --color-bg-alt: #12090e;
+  --color-surface: #140910;
+  --color-surface-elevated: #1d0e17;
+  --color-surface-hover: #26131f;
+  --color-surface-glass: rgba(10, 5, 8, 0.9);
+  --color-card-gradient: #140910;
+
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(255, 138, 92, 0.48);
+  --color-divider: rgba(255, 255, 255, 0.16);
+
+  --color-text: #f7eaef;
+  --color-text-secondary: #dfcad2;
+  --color-muted: #b89da8;
+  --color-heading: #fdf4f7;
+  --color-on-primary: #0a0508;
+
+  --cosmic-star-color: rgba(247, 234, 239, 0.92);
+  --cosmic-star-warm: rgba(255, 138, 92, 0.92);
+  --cosmic-core-inner: rgba(255, 138, 92, 0.48);
+  --cosmic-core-mid: rgba(214, 68, 96, 0.3);
+  --cosmic-core-outer: rgba(118, 36, 128, 0.22);
+  --cosmic-nebula-a: rgba(164, 46, 108, 0.22);
+  --cosmic-nebula-b: rgba(88, 38, 124, 0.2);
+  --cosmic-ring-color: rgba(255, 138, 92, 0.55);
+
+  --chart-grid: rgba(255, 255, 255, 0.14);
+  --chart-tick: #b89da8;
+  --chart-label: #f7eaef;
+  --chart-fill: rgba(255, 138, 92, 0.2);
+  --chart-stroke: #ff8a5c;
+  --chart-bar: rgba(255, 138, 92, 0.48);
+  --chart-bar-active: rgba(255, 138, 92, 0.94);
+  --chart-tooltip-bg: rgba(10, 5, 8, 0.96);
+}
+
+/* Light Theme — Warm Paper Cream, Ink & Terracotta Accent */
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-primary: #0284c7;
-  --color-primary-strong: #005bb5;
-  --color-primary-hover: #0369a1;
-  --color-primary-soft: rgba(2, 132, 199, 0.10);
-  --color-accent: #0891b2;
+  --color-primary: #b83a0c;
+  --color-primary-strong: #b83a0c;
+  --color-primary-hover: #962f09;
+  --color-primary-soft: rgba(184, 58, 12, 0.09);
+  --color-accent: #b83a0c;
 
-  --color-bg: #f1f5f9;
-  --color-bg-alt: #e2e8f0;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-surface-hover: #f8fafc;
-  --color-surface-glass: rgba(255, 255, 255, 0.88);
-  --color-card-gradient: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
-  --color-hero-gradient: radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.12), transparent 50%),
-    radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.10), transparent 44%);
+  --color-bg: #f5f1e8;
+  --color-bg-alt: #ece6d9;
+  --color-surface: #faf7f0;
+  --color-surface-elevated: #fdfbf7;
+  --color-surface-hover: #efe9dc;
+  --color-surface-glass: rgba(245, 241, 232, 0.92);
+  --color-card-gradient: #faf7f0;
+  --color-hero-gradient: none;
 
-  --color-border: rgba(15, 23, 42, 0.10);
-  --color-border-strong: rgba(2, 132, 199, 0.38);
-  --color-divider: rgba(15, 23, 42, 0.08);
+  --color-border: rgba(26, 24, 20, 0.16);
+  --color-border-strong: rgba(184, 58, 12, 0.45);
+  --color-divider: rgba(26, 24, 20, 0.16);
 
-  --color-text: #1e293b;
-  --color-text-secondary: #334155;
-  --color-muted: #475569;
-  --color-heading: #0f172a;
-  --color-on-primary: #ffffff;
+  --color-text: #1a1814;
+  --color-text-secondary: #3a352d;
+  --color-muted: #595247;
+  --color-heading: #1a1814;
+  --color-on-primary: #fdfbf7;
 
-  --color-success: #059669;
-  --color-success-soft: rgba(5, 150, 105, 0.12);
+  --color-success: #166534;
+  --color-success-soft: rgba(22, 101, 52, 0.1);
 
-  --chart-grid: rgba(15, 23, 42, 0.10);
-  --chart-tick: #475569;
-  --chart-label: #0f172a;
-  --chart-fill: rgba(2, 132, 199, 0.18);
-  --chart-stroke: #0284c7;
-  --chart-bar: rgba(0, 91, 181, 0.78);
-  --chart-bar-active: rgba(2, 132, 199, 0.95);
-  --chart-tooltip-bg: rgba(15, 23, 42, 0.94);
+  --cosmic-star-color: rgba(26, 24, 20, 0.22);
+  --cosmic-star-warm: rgba(184, 58, 12, 0.3);
+  --cosmic-core-inner: rgba(184, 58, 12, 0.14);
+  --cosmic-core-mid: rgba(209, 122, 58, 0.1);
+  --cosmic-core-outer: rgba(120, 92, 148, 0.08);
+  --cosmic-nebula-a: rgba(184, 58, 12, 0.07);
+  --cosmic-nebula-b: rgba(108, 92, 72, 0.07);
+  --cosmic-ring-color: rgba(184, 58, 12, 0.26);
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.07);
-  --shadow-hover: 0 14px 32px rgba(2, 132, 199, 0.14);
-  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.25);
+  --chart-grid: rgba(26, 24, 20, 0.12);
+  --chart-tick: #595247;
+  --chart-label: #1a1814;
+  --chart-fill: rgba(184, 58, 12, 0.14);
+  --chart-stroke: #b83a0c;
+  --chart-bar: rgba(184, 58, 12, 0.56);
+  --chart-bar-active: rgba(184, 58, 12, 0.95);
+  --chart-tooltip-bg: rgba(26, 24, 20, 0.94);
+
+  --shadow-sm: none;
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-modal: 0 20px 54px rgba(26, 24, 20, 0.2);
 }

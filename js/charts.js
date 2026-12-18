@@ -11,14 +11,14 @@
   function getThemeColors() {
     const styles = getComputedStyle(document.documentElement);
     return {
-      grid: styles.getPropertyValue('--chart-grid').trim() || 'rgba(56, 189, 248, 0.14)',
-      tick: styles.getPropertyValue('--chart-tick').trim() || '#94a3b8',
-      label: styles.getPropertyValue('--chart-label').trim() || '#e2e8f0',
-      fill: styles.getPropertyValue('--chart-fill').trim() || 'rgba(14, 165, 233, 0.24)',
-      stroke: styles.getPropertyValue('--chart-stroke').trim() || '#38bdf8',
-      bar: styles.getPropertyValue('--chart-bar').trim() || 'rgba(0, 114, 255, 0.72)',
-      barActive: styles.getPropertyValue('--chart-bar-active').trim() || 'rgba(34, 211, 238, 0.9)',
-      tooltipBg: styles.getPropertyValue('--chart-tooltip-bg').trim() || 'rgba(6, 14, 31, 0.95)'
+      grid: styles.getPropertyValue('--chart-grid').trim() || 'rgba(255, 255, 255, 0.14)',
+      tick: styles.getPropertyValue('--chart-tick').trim() || '#a8a2c2',
+      label: styles.getPropertyValue('--chart-label').trim() || '#ece9f7',
+      fill: styles.getPropertyValue('--chart-fill').trim() || 'rgba(242, 184, 114, 0.2)',
+      stroke: styles.getPropertyValue('--chart-stroke').trim() || '#f2b872',
+      bar: styles.getPropertyValue('--chart-bar').trim() || 'rgba(242, 184, 114, 0.46)',
+      barActive: styles.getPropertyValue('--chart-bar-active').trim() || 'rgba(242, 184, 114, 0.92)',
+      tooltipBg: styles.getPropertyValue('--chart-tooltip-bg').trim() || 'rgba(5, 6, 15, 0.96)'
     };
   }
 

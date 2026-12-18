@@ -128,12 +128,12 @@
 
         const arrow =
           idx < nodes.length - 1
-            ? `<line x1="${x + boxW + 2}" y1="${y + boxH / 2}" x2="${x + boxW + gap - 6}" y2="${y + boxH / 2}" stroke="#0ea5e9" stroke-width="2" />
-               <polygon points="${x + boxW + gap - 8},${y + boxH / 2 - 4} ${x + boxW + gap - 1},${y + boxH / 2} ${x + boxW + gap - 8},${y + boxH / 2 + 4}" fill="#0ea5e9" />`
+            ? `<line x1="${x + boxW + 2}" y1="${y + boxH / 2}" x2="${x + boxW + gap - 6}" y2="${y + boxH / 2}" stroke="var(--color-primary)" stroke-width="1.5" />
+               <polygon points="${x + boxW + gap - 8},${y + boxH / 2 - 4} ${x + boxW + gap - 1},${y + boxH / 2} ${x + boxW + gap - 8},${y + boxH / 2 + 4}" fill="var(--color-primary)" />`
             : '';
 
         return `
-          <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="10" fill="rgba(14,165,233,0.10)" stroke="#0ea5e9" stroke-width="1.5" />
+          <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="4" fill="var(--color-primary-soft)" stroke="var(--color-primary)" stroke-width="1.25" />
           ${textHtml}
           ${arrow}
         `;
@@ -147,6 +147,7 @@
     const filterBar = document.getElementById('projectFilterBar');
     const searchInput = document.getElementById('projectSearchInput');
     const timelineEl = document.getElementById('projectTimeline');
+    const featuredListEl = document.getElementById('featuredProjectsList');
     const modalBackdrop = document.getElementById('projectModal');
     if (!filterBar || !timelineEl || !modalBackdrop || !App.data) return;
 
@@ -154,8 +155,53 @@
     let activeCategory = 'all';
     let searchTerm = '';
     let filteredProjects = allProjects.slice();
+    let modalProjects = filteredProjects;
     let activeModalIndex = -1;
     let lastFocusedEl = null;
+
+    const featuredOrder = [
+      { id: 'okd-openshift-2025', label: 'OKD OpenShift + Jenkins' },
+      { id: 'nextcloud-2025', label: 'Nextcloud Private Cloud EFSS' },
+      { id: 'pwa-pjpur-2024-2025', label: 'PWA PJPUR GitLab CI/CD' },
+      { id: 'ccms-v3-2026', label: 'CCMS v3 Production' },
+      { id: 'migrasi-unhan-2020', label: 'Migrasi Proxmox Unhan' }
+    ];
+
+    function renderFeaturedProjects() {
+      if (!featuredListEl) return;
+      featuredListEl.innerHTML = featuredOrder
+        .map(function (entry, idx) {
+          const project = allProjects.find(function (p) {
+            return p.id === entry.id;
+          });
+          const num = String(idx + 1).padStart(2, '0');
+          const title = entry.label;
+          const stack = project && Array.isArray(project.stack) && project.stack.length
+            ? project.stack.join(' · ')
+            : '';
+          const outcome = project && (project.outcome || project.result)
+            ? project.outcome || project.result
+            : '[HASIL TERUKUR]';
+          const year = project && project.year ? project.year : '[TAHUN]';
+
+          return `
+            <li class="featured-project-row">
+              <span class="featured-project-num">${num}</span>
+              <div class="featured-project-main">
+                <h3 class="featured-project-title">
+                  <button type="button" class="featured-project-trigger" data-open-project="${esc(entry.id)}">
+                    ${esc(title)}
+                  </button>
+                </h3>
+                <p class="featured-project-stack">${esc(stack)}</p>
+              </div>
+              <span class="featured-project-outcome">${esc(outcome)}</span>
+              <span class="featured-project-year">${esc(year)}</span>
+            </li>
+          `;
+        })
+        .join('');
+    }
 
     const categories = [
       { id: 'all', label: 'Semua' },
@@ -283,7 +329,7 @@
     const nextBtn = document.getElementById('projectModalNext');
 
     function populateModal(index) {
-      const project = filteredProjects[index];
+      const project = modalProjects[index];
       if (!project) return;
       activeModalIndex = index;
 
@@ -323,13 +369,20 @@
         .join('');
 
       prevBtn.disabled = index <= 0;
-      nextBtn.disabled = index >= filteredProjects.length - 1;
+      nextBtn.disabled = index >= modalProjects.length - 1;
     }
 
     function openModal(projectId) {
-      const idx = filteredProjects.findIndex(function (p) {
+      modalProjects = filteredProjects;
+      let idx = modalProjects.findIndex(function (p) {
         return p.id === projectId;
       });
+      if (idx === -1) {
+        modalProjects = allProjects;
+        idx = modalProjects.findIndex(function (p) {
+          return p.id === projectId;
+        });
+      }
       if (idx === -1) return;
 
       lastFocusedEl = document.activeElement;
@@ -370,6 +423,14 @@
       openModal(btn.getAttribute('data-open-project'));
     });
 
+    if (featuredListEl) {
+      featuredListEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-open-project]');
+        if (!btn) return;
+        openModal(btn.getAttribute('data-open-project'));
+      });
+    }
+
     closeBtn.addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', function (e) {
       if (e.target === modalBackdrop) closeModal();
@@ -380,17 +441,18 @@
     });
 
     nextBtn.addEventListener('click', function () {
-      if (activeModalIndex < filteredProjects.length - 1) populateModal(activeModalIndex + 1);
+      if (activeModalIndex < modalProjects.length - 1) populateModal(activeModalIndex + 1);
     });
 
     document.addEventListener('keydown', function (e) {
       if (!modalBackdrop.classList.contains('is-open')) return;
       if (e.key === 'Escape') closeModal();
       else if (e.key === 'ArrowLeft' && activeModalIndex > 0) populateModal(activeModalIndex - 1);
-      else if (e.key === 'ArrowRight' && activeModalIndex < filteredProjects.length - 1) populateModal(activeModalIndex + 1);
+      else if (e.key === 'ArrowRight' && activeModalIndex < modalProjects.length - 1) populateModal(activeModalIndex + 1);
       else if (e.key === 'Tab') App.a11y.trapFocus(modalBackdrop, e);
     });
 
+    renderFeaturedProjects();
     renderFilters();
     applyFilters();
   }

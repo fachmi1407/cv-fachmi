@@ -6,6 +6,7 @@
 
   const App = (global.PortfolioApp = global.PortfolioApp || {});
   const THEME_KEY = 'cv-fachmi-theme';
+  const MOTION_KEY = 'cv-fachmi-motion';
   let toastTimer = null;
 
   App.toast = {
@@ -26,7 +27,9 @@
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#f1f5f9' : '#060e1f');
+      const isSupernova = document.documentElement.getAttribute('data-palette') === 'supernova';
+      const darkColor = isSupernova ? '#0a0508' : '#05060f';
+      metaTheme.setAttribute('content', theme === 'light' ? '#f5f1e8' : darkColor);
     }
 
     const btn = document.getElementById('themeToggleBtn');
@@ -70,6 +73,51 @@
         App.toast.show(next === 'light' ? 'Tema terang aktif' : 'Tema gelap aktif');
       });
     }
+  }
+
+  function initMotionToggle() {
+    const btn = document.getElementById('motionToggleBtn');
+    if (!btn) return;
+
+    function applyMotion(paused, persist) {
+      if (paused) {
+        document.documentElement.setAttribute('data-motion', 'paused');
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        document.documentElement.removeAttribute('data-motion');
+      }
+
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Putar animasi' : 'Jeda animasi';
+
+      if (persist) {
+        try {
+          global.localStorage.setItem(MOTION_KEY, paused ? 'paused' : 'running');
+        } catch (_) {}
+      }
+    }
+
+    let isPaused = false;
+    try {
+      const saved = global.localStorage.getItem(MOTION_KEY);
+      if (saved === 'paused') {
+        isPaused = true;
+      } else if (saved === 'running') {
+        isPaused = false;
+      } else if (global.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        isPaused = true;
+      }
+    } catch (_) {}
+
+    applyMotion(isPaused, false);
+
+    btn.addEventListener('click', function () {
+      const nextPaused = document.documentElement.getAttribute('data-motion') !== 'paused';
+      applyMotion(nextPaused, true);
+      App.toast.show(nextPaused ? 'Animasi dijeda' : 'Animasi diaktifkan');
+    });
   }
 
   function initMobileDrawer() {
@@ -236,6 +284,7 @@
   App.ui = {
     init: function () {
       initTheme();
+      initMotionToggle();
       initMobileDrawer();
       initExportDropdown();
       initScrollFeatures();
