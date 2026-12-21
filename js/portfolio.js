@@ -160,11 +160,13 @@
     let lastFocusedEl = null;
 
     const featuredOrder = [
+      { id: 'bri-edm-dto-platform-2026', label: 'BRI EDM–DTO Data Platform Observability (IYKRA)' },
+      { id: 'btn-huawei-nac-2026', label: 'Hardening & NAC Switch Huawei — Bank BTN' },
       { id: 'okd-openshift-2025', label: 'OKD OpenShift + Jenkins' },
       { id: 'nextcloud-2025', label: 'Nextcloud Private Cloud EFSS' },
       { id: 'pwa-pjpur-2024-2025', label: 'PWA PJPUR GitLab CI/CD' },
       { id: 'ccms-v3-2026', label: 'CCMS v3 Production' },
-      { id: 'migrasi-unhan-2020', label: 'Migrasi Proxmox Unhan' }
+      { id: 'migrasi-unhan-2020', label: 'Migrasi Aplikasi Perpustakaan Unhan (Proxmox HA & CentOS 7)' }
     ];
 
     function renderFeaturedProjects() {
@@ -179,10 +181,10 @@
           const stack = project && Array.isArray(project.stack) && project.stack.length
             ? project.stack.join(' · ')
             : '';
-          const outcome = project && (project.outcome || project.result)
-            ? project.outcome || project.result
-            : '[HASIL TERUKUR]';
-          const year = project && project.year ? project.year : '[TAHUN]';
+          const outcome = project && (project.outcome || project.result || project.summary)
+            ? project.outcome || project.result || project.summary
+            : '';
+          const year = project && project.year ? project.year : '';
 
           return `
             <li class="featured-project-row">
@@ -241,6 +243,8 @@
         const haystack = [
           p.year,
           p.role,
+          p.company || '',
+          p.organization || '',
           p.title,
           p.summary,
           p.categoryLabel,
@@ -280,6 +284,11 @@
             ? '<span class="badge badge-featured">Proyek Utama</span>'
             : '';
 
+          const orgMeta =
+            project.company || project.organization
+              ? `<p class="project-org-meta">${project.company ? `<strong>${esc(project.company)}</strong>` : ''}${project.company && project.organization ? ' · ' : ''}${project.organization ? esc(project.organization) : ''}</p>`
+              : '';
+
           return `
             <article class="project-card" data-project-id="${esc(project.id)}">
               <div class="project-card-top">
@@ -291,6 +300,7 @@
                 <span class="muted text-xs">${esc(project.categoryLabel)}</span>
               </div>
               <h3>${esc(project.title)}</h3>
+              ${orgMeta}
               <p class="project-summary">${esc(project.summary)}</p>
               <ul class="project-highlights">${previewItems}</ul>
               <div class="project-card-footer">
@@ -314,6 +324,7 @@
     }
 
     const titleEl = document.getElementById('projectModalTitle');
+    const orgEl = document.getElementById('projectModalOrg');
     const badgesEl = document.getElementById('projectModalBadges');
     const summaryEl = document.getElementById('projectModalSummary');
     const challengeWrap = document.getElementById('projectModalChallengeWrap');
@@ -334,6 +345,13 @@
       activeModalIndex = index;
 
       titleEl.textContent = project.title;
+      if (orgEl) {
+        const hasOrg = Boolean(project.company || project.organization);
+        orgEl.classList.toggle('is-hidden', !hasOrg);
+        orgEl.innerHTML = hasOrg
+          ? `${project.company ? `<strong>${esc(project.company)}</strong>` : ''}${project.company && project.organization ? ' · ' : ''}${project.organization ? esc(project.organization) : ''}`
+          : '';
+      }
       badgesEl.innerHTML = `
         <span class="badge badge-mono">${esc(project.year)}</span>
         <span class="project-role-text">${esc(project.role)}</span>

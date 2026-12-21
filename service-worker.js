@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cv-fachmi-v7';
+const CACHE_NAME = 'cv-fachmi-v17';
 const OFFLINE_URL = './offline.html';
 const PRECACHE_ASSETS = [
   './',
@@ -7,6 +7,9 @@ const PRECACHE_ASSETS = [
   './offline.html',
   './assets/profile.webp',
   './assets/profile.png',
+  './favicon.ico',
+  './icons/favicon.svg',
+  './icons/favicon-32.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './css/tokens.css',

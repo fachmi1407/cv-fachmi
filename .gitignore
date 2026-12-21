@@ -16,3 +16,7 @@ desktop.ini
 node_modules/
 playwright-report/
 test-results/
+
+# Sensitive local spreadsheets & internal project reports (root assets/ only, keeps assets/certificates/)
+/assets/*.xlsx
+/assets/*.pdf

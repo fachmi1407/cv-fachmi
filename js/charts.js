@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CHARTS — Theme-Aware Chart.js Radar & Bar Visualizations + Offline Fallback
+   CHARTS — Theme-Aware Apache ECharts Radar & Bar Visualizations + Fallback
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7,10 +7,21 @@
   const App = (global.PortfolioApp = global.PortfolioApp || {});
   let skillChartInstance = null;
   let experienceChartInstance = null;
+  let resizeTimer = null;
+
+  function isMotionReduced() {
+    if (document.documentElement.getAttribute('data-motion') === 'paused') return true;
+    return Boolean(
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
 
   function getThemeColors() {
     const styles = getComputedStyle(document.documentElement);
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     return {
+      isLight: isLight,
+      bg: styles.getPropertyValue('--color-bg').trim() || (isLight ? '#f5f1e8' : '#05060f'),
       grid: styles.getPropertyValue('--chart-grid').trim() || 'rgba(255, 255, 255, 0.14)',
       tick: styles.getPropertyValue('--chart-tick').trim() || '#a8a2c2',
       label: styles.getPropertyValue('--chart-label').trim() || '#ece9f7',
@@ -18,7 +29,9 @@
       stroke: styles.getPropertyValue('--chart-stroke').trim() || '#f2b872',
       bar: styles.getPropertyValue('--chart-bar').trim() || 'rgba(242, 184, 114, 0.46)',
       barActive: styles.getPropertyValue('--chart-bar-active').trim() || 'rgba(242, 184, 114, 0.92)',
-      tooltipBg: styles.getPropertyValue('--chart-tooltip-bg').trim() || 'rgba(5, 6, 15, 0.96)'
+      tooltipBg: styles.getPropertyValue('--chart-tooltip-bg').trim() || 'rgba(5, 6, 15, 0.96)',
+      tooltipText: isLight ? '#fdfbf7' : '#ece9f7',
+      fontMono: styles.getPropertyValue('--font-mono').trim() || "'JetBrains Mono', monospace"
     };
   }
 
@@ -41,155 +54,343 @@
       .join('');
   }
 
-  function initSkillChart(colors) {
-    const canvas = document.getElementById('skillChart');
-    if (!canvas || !App.data) return;
-
-    const labels = App.data.skills.map(function (s) {
-      return s.shortLabel;
-    });
-    const counts = App.data.skills.map(function (s) {
+  function buildSkillOption(colors) {
+    const skills = App.data.skills;
+    const counts = skills.map(function (s) {
       return s.items.length;
     });
+    const maxVal = Math.max(20, Math.ceil(Math.max.apply(null, counts) / 5) * 5);
+    const indicators = skills.map(function (s) {
+      return { name: s.shortLabel, max: maxVal };
+    });
 
-    if (typeof global.Chart === 'undefined') {
-      canvas.classList.add('is-hidden');
-      renderFallbackBars(
-        'skillChartFallback',
-        App.data.skills.map(function (s) {
-          return { label: s.label, value: s.items.length };
-        }),
-        20
-      );
-      return;
-    }
-
-    const ctx = canvas.getContext('2d');
-    skillChartInstance = new global.Chart(ctx, {
-      type: 'radar',
-      data: {
-        labels: labels,
-        datasets: [
-          {
-            label: 'Jumlah Skill',
-            data: counts,
-            backgroundColor: colors.fill,
-            borderColor: colors.stroke,
-            borderWidth: 2,
-            pointBackgroundColor: colors.stroke,
-            pointBorderColor: '#ffffff',
-            pointHoverBackgroundColor: '#ffffff',
-            pointHoverBorderColor: colors.stroke
-          }
-        ]
+    return {
+      animation: !isMotionReduced(),
+      animationDuration: 520,
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.stroke,
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: {
+          color: colors.tooltipText,
+          fontFamily: colors.fontMono,
+          fontSize: 12
+        },
+        formatter: function () {
+          const rows = skills
+            .map(function (s) {
+              return (
+                '<div style="display:flex;justify-content:space-between;gap:14px;line-height:1.6;">' +
+                '<span>' + App.utils.escapeHtml(s.shortLabel) + '</span>' +
+                '<strong style="color:' + colors.stroke + ';">' + s.items.length + '</strong>' +
+                '</div>'
+              );
+            })
+            .join('');
+          return (
+            '<div style="margin-bottom:6px;letter-spacing:0.06em;text-transform:uppercase;font-size:10px;opacity:0.8;">Distribusi Keahlian</div>' +
+            rows
+          );
+        }
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 20,
-            ticks: {
-              stepSize: 5,
-              color: colors.tick,
-              backdropColor: 'transparent'
-            },
-            grid: { color: colors.grid },
-            angleLines: { color: colors.grid },
-            pointLabels: {
-              color: colors.label,
-              font: { size: 12, weight: '600' }
-            }
+      radar: {
+        shape: 'polygon',
+        center: ['50%', '50%'],
+        radius: '56%',
+        splitNumber: 4,
+        indicator: indicators,
+        axisName: {
+          color: colors.label,
+          fontFamily: colors.fontMono,
+          fontSize: 11,
+          fontWeight: 500,
+          lineHeight: 15,
+          formatter: function (name) {
+            if (name === 'Quality Assurance') return 'Quality\nAssurance';
+            if (name === 'Network & Security') return 'Network &\nSecurity';
+            if (name === 'Programming & Tools') return 'Programming\n& Tools';
+            return name;
           }
         },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: colors.tooltipBg,
-            titleColor: '#f8fafc',
-            bodyColor: '#e2e8f0',
-            borderColor: colors.stroke,
-            borderWidth: 1
+        axisNameGap: 10,
+        splitLine: {
+          lineStyle: {
+            color: colors.grid,
+            width: 1
+          }
+        },
+        splitArea: {
+          show: false
+        },
+        axisLine: {
+          lineStyle: {
+            color: colors.grid,
+            width: 1
           }
         }
-      }
-    });
+      },
+      series: [
+        {
+          name: 'Distribusi Keahlian',
+          type: 'radar',
+          symbol: 'circle',
+          symbolSize: 6,
+          data: [
+            {
+              value: counts,
+              name: 'Jumlah Keahlian',
+              lineStyle: {
+                color: colors.stroke,
+                width: 1.8
+              },
+              itemStyle: {
+                color: colors.bg,
+                borderColor: colors.stroke,
+                borderWidth: 2
+              },
+              areaStyle: {
+                color: colors.fill
+              },
+              emphasis: {
+                lineStyle: {
+                  width: 2.4
+                },
+                itemStyle: {
+                  color: colors.stroke
+                }
+              }
+            }
+          ]
+        }
+      ]
+    };
   }
 
-  function initExperienceChart(colors) {
-    const canvas = document.getElementById('experienceChart');
-    if (!canvas || !App.data) return;
-
+  function buildExperienceOption(colors) {
     const years = App.data.experienceByYear.map(function (item) {
       return item.year;
     });
     const counts = App.data.experienceByYear.map(function (item) {
       return item.count;
     });
+    const yMax = Math.max(4, Math.max.apply(null, counts) + 1);
 
-    if (typeof global.Chart === 'undefined') {
-      canvas.classList.add('is-hidden');
+    const dataPoints = counts.map(function (val, idx) {
+      const isLatest = idx === counts.length - 1;
+      return {
+        value: val,
+        itemStyle: {
+          color: isLatest ? colors.barActive : colors.bar,
+          borderColor: colors.stroke,
+          borderWidth: 1,
+          borderRadius: [2, 2, 0, 0]
+        }
+      };
+    });
+
+    return {
+      animation: !isMotionReduced(),
+      animationDuration: 520,
+      backgroundColor: 'transparent',
+      grid: {
+        top: 22,
+        right: 12,
+        bottom: 24,
+        left: 28,
+        containLabel: false
+      },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: {
+          type: 'line',
+          lineStyle: {
+            color: colors.stroke,
+            width: 1,
+            type: 'dashed'
+          }
+        },
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.stroke,
+        borderWidth: 1,
+        padding: [8, 12],
+        textStyle: {
+          color: colors.tooltipText,
+          fontFamily: colors.fontMono,
+          fontSize: 12
+        },
+        formatter: function (params) {
+          const item = Array.isArray(params) ? params[0] : params;
+          if (!item) return '';
+          return (
+            '<div style="font-size:11px;opacity:0.8;">Tahun ' +
+            App.utils.escapeHtml(item.name) +
+            '</div><strong style="color:' +
+            colors.stroke +
+            ';">' +
+            item.value +
+            ' Proyek</strong>'
+          );
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: years,
+        axisLine: {
+          lineStyle: { color: colors.grid }
+        },
+        axisTick: { show: false },
+        axisLabel: {
+          color: colors.tick,
+          fontFamily: colors.fontMono,
+          fontSize: 11,
+          margin: 8
+        }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: yMax,
+        interval: 1,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          color: colors.tick,
+          fontFamily: colors.fontMono,
+          fontSize: 10
+        },
+        splitLine: {
+          lineStyle: {
+            color: colors.grid,
+            type: 'dashed'
+          }
+        }
+      },
+      series: [
+        {
+          name: 'Jumlah Proyek',
+          type: 'bar',
+          barMaxWidth: 32,
+          data: dataPoints,
+          label: {
+            show: true,
+            position: 'top',
+            distance: 5,
+            color: colors.label,
+            fontFamily: colors.fontMono,
+            fontSize: 11
+          },
+          emphasis: {
+            itemStyle: {
+              color: colors.barActive,
+              borderColor: colors.stroke
+            }
+          }
+        }
+      ]
+    };
+  }
+
+  function initSkillChart(colors) {
+    const container = document.getElementById('skillChart');
+    if (!container || !App.data) return;
+
+    if (typeof global.echarts === 'undefined') {
+      container.classList.add('is-hidden');
+      const maxSkillCount = Math.max(
+        20,
+        Math.ceil(
+          Math.max.apply(
+            null,
+            App.data.skills.map(function (s) {
+              return s.items.length;
+            })
+          ) / 5
+        ) * 5
+      );
+      renderFallbackBars(
+        'skillChartFallback',
+        App.data.skills.map(function (s) {
+          return { label: s.label, value: s.items.length };
+        }),
+        maxSkillCount
+      );
+      return;
+    }
+
+    skillChartInstance = global.echarts.init(container, null, { renderer: 'canvas' });
+    skillChartInstance.setOption(buildSkillOption(colors));
+  }
+
+  function initExperienceChart(colors) {
+    const container = document.getElementById('experienceChart');
+    if (!container || !App.data) return;
+
+    if (typeof global.echarts === 'undefined') {
+      container.classList.add('is-hidden');
+      const expMax = Math.max(
+        4,
+        Math.max.apply(
+          null,
+          App.data.experienceByYear.map(function (item) {
+            return item.count;
+          })
+        ) + 1
+      );
       renderFallbackBars(
         'experienceChartFallback',
         App.data.experienceByYear.map(function (item) {
           return { label: 'Tahun ' + item.year, value: item.count };
         }),
-        3
+        expMax
       );
       return;
     }
 
-    const ctx = canvas.getContext('2d');
-    const barColors = years.map(function (_, idx) {
-      return idx === years.length - 1 ? colors.barActive : colors.bar;
-    });
+    experienceChartInstance = global.echarts.init(container, null, { renderer: 'canvas' });
+    experienceChartInstance.setOption(buildExperienceOption(colors));
+  }
 
-    experienceChartInstance = new global.Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: years,
-        datasets: [
-          {
-            label: 'Jumlah Proyek',
-            data: counts,
-            backgroundColor: barColors,
-            borderColor: colors.stroke,
-            borderWidth: 1,
-            borderRadius: 6
-          }
-        ]
+  function resizeCharts() {
+    if (skillChartInstance) skillChartInstance.resize();
+    if (experienceChartInstance) experienceChartInstance.resize();
+  }
+
+  function bindLifecycle() {
+    global.addEventListener(
+      'resize',
+      function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCharts, 100);
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            max: 3,
-            ticks: {
-              stepSize: 1,
-              color: colors.tick
-            },
-            grid: { color: colors.grid }
-          },
-          x: {
-            ticks: { color: colors.tick },
-            grid: { display: false }
-          }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: colors.tooltipBg,
-            titleColor: '#f8fafc',
-            bodyColor: '#e2e8f0',
-            borderColor: colors.stroke,
-            borderWidth: 1
-          }
-        }
-      }
-    });
+      { passive: true }
+    );
+
+    global.addEventListener('beforeprint', resizeCharts);
+
+    if ('ResizeObserver' in global) {
+      const ro = new ResizeObserver(function () {
+        resizeCharts();
+      });
+      ['skillChart', 'experienceChart'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) ro.observe(el);
+      });
+    }
+
+    if ('MutationObserver' in global) {
+      const mo = new MutationObserver(function () {
+        App.charts.updateTheme();
+      });
+      mo.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-palette', 'data-motion']
+      });
+    }
   }
 
   App.charts = {
@@ -197,38 +398,32 @@
       const colors = getThemeColors();
       initSkillChart(colors);
       initExperienceChart(colors);
+      bindLifecycle();
     },
 
     updateTheme: function () {
       const colors = getThemeColors();
-
       if (skillChartInstance) {
-        const ds = skillChartInstance.data.datasets[0];
-        ds.backgroundColor = colors.fill;
-        ds.borderColor = colors.stroke;
-        ds.pointBackgroundColor = colors.stroke;
-        ds.pointHoverBorderColor = colors.stroke;
-
-        const r = skillChartInstance.options.scales.r;
-        r.ticks.color = colors.tick;
-        r.grid.color = colors.grid;
-        r.angleLines.color = colors.grid;
-        r.pointLabels.color = colors.label;
-        skillChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
-        skillChartInstance.update();
+        skillChartInstance.setOption(buildSkillOption(colors), true);
       }
-
       if (experienceChartInstance) {
-        const ds = experienceChartInstance.data.datasets[0];
-        ds.backgroundColor = ds.data.map(function (_, idx) {
-          return idx === ds.data.length - 1 ? colors.barActive : colors.bar;
+        experienceChartInstance.setOption(buildExperienceOption(colors), true);
+      }
+    },
+
+    getSnapshotDataUrl: function (containerId) {
+      const el = document.getElementById(containerId);
+      if (!el || typeof global.echarts === 'undefined') return null;
+      const instance = global.echarts.getInstanceByDom(el);
+      if (!instance) return null;
+      try {
+        return instance.getDataURL({
+          type: 'png',
+          pixelRatio: 2,
+          backgroundColor: '#ffffff'
         });
-        ds.borderColor = colors.stroke;
-        experienceChartInstance.options.scales.y.ticks.color = colors.tick;
-        experienceChartInstance.options.scales.y.grid.color = colors.grid;
-        experienceChartInstance.options.scales.x.ticks.color = colors.tick;
-        experienceChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
-        experienceChartInstance.update();
+      } catch (_) {
+        return null;
       }
     }
   };

@@ -162,6 +162,14 @@
     box-shadow: none !important;
   }
 
+  .echart-host--radar {
+    height: 220px !important;
+  }
+
+  .echart-host--bar {
+    height: 140px !important;
+  }
+
   canvas {
     max-height: 220px !important;
   }

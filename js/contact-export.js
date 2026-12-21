@@ -239,27 +239,36 @@
     const mainEl = document.getElementById('main-content');
     if (!mainEl) return;
 
-    const canvasSnapshots = new Map();
-    mainEl.querySelectorAll('canvas[id]').forEach(function (canvas) {
-      try {
-        if (canvas.width > 0 && canvas.height > 0) {
-          canvasSnapshots.set(canvas.id, canvas.toDataURL('image/png'));
-        }
-      } catch (_) {}
+    const chartSnapshots = new Map();
+    mainEl.querySelectorAll('[data-echart][id]').forEach(function (chartHost) {
+      const dataUrl =
+        App.charts && typeof App.charts.getSnapshotDataUrl === 'function'
+          ? App.charts.getSnapshotDataUrl(chartHost.id)
+          : null;
+      if (dataUrl) {
+        chartSnapshots.set(chartHost.id, dataUrl);
+      } else {
+        const innerCanvas = chartHost.querySelector('canvas');
+        try {
+          if (innerCanvas && innerCanvas.width > 0 && innerCanvas.height > 0) {
+            chartSnapshots.set(chartHost.id, innerCanvas.toDataURL('image/png'));
+          }
+        } catch (_) {}
+      }
     });
 
     const clone = mainEl.cloneNode(true);
 
-    clone.querySelectorAll('canvas[id]').forEach(function (clonedCanvas) {
-      const dataUrl = canvasSnapshots.get(clonedCanvas.id);
+    clone.querySelectorAll('[data-echart][id]').forEach(function (clonedHost) {
+      const dataUrl = chartSnapshots.get(clonedHost.id);
       if (dataUrl) {
         const img = document.createElement('img');
         img.src = dataUrl;
-        img.alt = clonedCanvas.getAttribute('aria-label') || 'Grafik portfolio';
+        img.alt = clonedHost.getAttribute('aria-label') || 'Grafik portfolio';
         img.width = 520;
-        clonedCanvas.replaceWith(img);
+        clonedHost.replaceWith(img);
       } else {
-        clonedCanvas.remove();
+        clonedHost.remove();
       }
     });
 

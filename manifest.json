@@ -1,11 +1,11 @@
 {
   "name": "Muhammad Fadillah Fachmi — Portfolio & CV",
   "short_name": "CV Fachmi",
-  "description": "Professional Portfolio & CV of Muhammad Fadillah Fachmi - System & Infrastructure Engineer",
+  "description": "Professional Portfolio & CV of Muhammad Fadillah Fachmi - Platform Engineer & System Infrastructure Engineer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#060e1f",
-  "theme_color": "#060e1f",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
   "orientation": "any",
   "scope": "./",
   "icons": [

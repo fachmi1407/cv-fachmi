@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo MF — Muhammad Fadillah Fachmi">
+  <defs>
+    <radialGradient id="mfGlow" cx="72%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#f2b872" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#6e3eae" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#05060f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#05060f" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#mfGlow)" stroke="#f2b872" stroke-width="2.5" />
+  <!-- Geometric M (Crisp Ivory) -->
+  <path
+    d="M10.75 46 V18 H16.0 L22.0 31.6 L28.0 18 H33.25 V46 H28.25 V27.8 L23.6 38.2 H20.4 L15.75 27.8 V46 Z"
+    fill="#f5f3fc"
+  />
+  <!-- Geometric F (Signature Warm Gold) -->
+  <path
+    d="M38.25 46 V18 H53.25 V23 H43.45 V29.6 H51.0 V34.4 H43.45 V46 Z"
+    fill="#f2b872"
+  />
+  <!-- Platform Node / Star Accent -->
+  <circle cx="51.2" cy="43.5" r="2.4" fill="#f2b872" />
+</svg>
